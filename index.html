@@ -58,9 +58,9 @@
         }
       }
     </style>
-    <link id="gameStyle" rel="stylesheet" href="./js/style-V5XS264K.css" media="print" onload="this.media = 'all'" />
-    <noscript><link rel="stylesheet" href="./js/style-V5XS264K.css" /></noscript>
-    <link rel="modulepreload" href="./js/app-5SXWRXQJ.js"><link rel="modulepreload" href="./js/chunk-BL7JK3Z3.js"><link rel="modulepreload" href="./js/chunk-KQIUJHWE.js"><link rel="modulepreload" href="./js/chunk-JBVJBYW5.js"><link rel="modulepreload" href="./js/chunk-KVPXHUPU.js"><link rel="modulepreload" href="./js/chunk-N6G45TRF.js"><link rel="modulepreload" href="./js/chunk-XDZMJLO5.js"><link rel="modulepreload" href="./js/chunk-D5GS3FET.js"><link rel="modulepreload" href="./js/chunk-XMES74OJ.js"><link rel="modulepreload" href="./js/chunk-M65H3UZ7.js"><link rel="modulepreload" href="./js/chunk-DMVLAYNL.js"><link rel="modulepreload" href="./js/chunk-MELHTU25.js"><link rel="modulepreload" href="./js/chunk-ICP5ZEBY.js"><script>(()=>{let id;try{id=JSON.parse(localStorage.getItem('baza-demo'))?.selectedVehicle}catch{}const cars={"strizh":"./assets/vehicles/strizh.glb.gz","iskra":"./assets/vehicles/iskra.glb.gz","vikhr":"./assets/vehicles/vikhr.glb.gz","volk":"./assets/vehicles/volk.glb.gz","grif":"./assets/vehicles/grif.glb.gz","berkut":"./assets/vehicles/berkut.glb.gz","bastion":"./assets/vehicles/bastion.glb.gz","nosorog":"./assets/vehicles/nosorog.glb.gz","monolit":"./assets/vehicles/monolit.glb.gz","phantom":"./assets/vehicles/phantom.glb.gz","mirage":"./assets/vehicles/mirage.glb.gz","lis":"./assets/vehicles/lis.glb.gz","pulsar":"./assets/vehicles/pulsar.glb.gz","moroz":"./assets/vehicles/moroz.glb.gz","sfera":"./assets/vehicles/sfera.glb.gz"},link=document.createElement('link');link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.href=Object.hasOwn(cars,id)?cars[id]:cars.strizh;document.head.append(link)})();</script>
+    <link id="gameStyle" rel="stylesheet" href="./js/style-P2NVO6XB.css" media="print" onload="this.media = 'all'" />
+    <noscript><link rel="stylesheet" href="./js/style-P2NVO6XB.css" /></noscript>
+    <link rel="modulepreload" href="./js/app-KBOL4EKK.js"><link rel="modulepreload" href="./js/chunk-YWHJWWL3.js"><link rel="modulepreload" href="./js/chunk-KQIUJHWE.js"><link rel="modulepreload" href="./js/chunk-7VIKB5DQ.js"><link rel="modulepreload" href="./js/chunk-XMR5GUSX.js"><link rel="modulepreload" href="./js/chunk-YM7Z4ZIL.js"><link rel="modulepreload" href="./js/chunk-WUSBUOSE.js"><link rel="modulepreload" href="./js/chunk-MQ3ESA3J.js"><link rel="modulepreload" href="./js/chunk-XDZMJLO5.js"><link rel="modulepreload" href="./js/chunk-FQ6VTO5E.js"><link rel="modulepreload" href="./js/chunk-XUJXMKCR.js"><link rel="modulepreload" href="./js/chunk-M65H3UZ7.js"><link rel="modulepreload" href="./js/chunk-JOZWBRYU.js"><link rel="modulepreload" href="./js/chunk-WEJ72P7I.js"><script>(()=>{let id;try{id=JSON.parse(localStorage.getItem('baza-demo'))?.selectedVehicle}catch{}const cars={"strizh":"./assets/vehicles/strizh.glb.gz","iskra":"./assets/vehicles/iskra.glb.gz","vikhr":"./assets/vehicles/vikhr.glb.gz","volk":"./assets/vehicles/volk.glb.gz","grif":"./assets/vehicles/grif.glb.gz","berkut":"./assets/vehicles/berkut.glb.gz","bastion":"./assets/vehicles/bastion.glb.gz","nosorog":"./assets/vehicles/nosorog.glb.gz","monolit":"./assets/vehicles/monolit.glb.gz","phantom":"./assets/vehicles/phantom.glb.gz","mirage":"./assets/vehicles/mirage.glb.gz","lis":"./assets/vehicles/lis.glb.gz","pulsar":"./assets/vehicles/pulsar.glb.gz","moroz":"./assets/vehicles/moroz.glb.gz","sfera":"./assets/vehicles/sfera.glb.gz"},link=document.createElement('link');link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.href=Object.hasOwn(cars,id)?cars[id]:cars.strizh;document.head.append(link)})();</script>
   </head>
   <body>
     <div id="startupLoading" role="status" aria-live="polite">
@@ -454,8 +454,13 @@
             >Снег и атмосферные частицы</label
           >
         </div>
-        <div class="setting-row">
-          <input id="quality" type="checkbox" checked /><label for="quality">Повышенная чёткость</label>
+        <div id="graphicsPanel">
+          <label for="graphicsModeSelect">Графика</label>
+          <select id="graphicsModeSelect">
+            <option value="fast">Скорость</option>
+            <option value="auto" selected>Авто</option>
+            <option value="detail">Чёткость</option>
+          </select>
         </div>
         <div class="setting-row">
           <input id="cameraInvert" type="checkbox" /><label for="cameraInvert"
@@ -474,7 +479,7 @@
         </details>
         <section class="app-settings">
           <p id="appStatus" role="status">Проверяем файлы игры…</p>
-          <button id="saveOffline" type="button" hidden>Сохранить для игры без сети · 206 МБ</button
+          <button id="saveOffline" type="button" hidden>Сохранить для игры без сети · 194 МБ</button
           ><button id="checkUpdate" type="button" disabled>Проверить обновления</button>
         </section>
       </dialog>
@@ -505,7 +510,7 @@
         );
       })();
     </script>
-    <script type="module" src="./js/app-5SXWRXQJ.js"></script>
+    <script type="module" src="./js/app-KBOL4EKK.js"></script>
     <script type="module" src="./js/install-2MFFB2CX.js"></script>
   </body>
 </html>
