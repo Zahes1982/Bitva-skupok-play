@@ -1,4 +1,4 @@
-// pages-c9ac171fb05d942d
+// pages-0fa7ea4dafde623c
 const demoTunnel = /(?:^|\.)(?:lhr\.life|lhr\.rocks|trycloudflare\.com)$/i.test(self.location.hostname);
 if (demoTunnel) {
   self.addEventListener('install', (event) => event.waitUntil(self.skipWaiting()));
@@ -131,7 +131,7 @@ if (demoTunnel) {
     if (event.data === 'apply-update') event.waitUntil(self.skipWaiting());
     if (event.data === 'save-all' && event.ports[0]) event.waitUntil(saveAll(event.ports[0]));
     if (event.data?.type === 'remember') {
-      // The first car may have completed before this page was controlled.
+      // Only accept files listed in this release, even from a previous page.
       const url = absolute(event.data.path);
       if (extras.has(url)) event.waitUntil(resource(url).catch(() => {}));
     }

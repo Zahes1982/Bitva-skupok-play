@@ -58,9 +58,9 @@
         }
       }
     </style>
-    <link id="gameStyle" rel="stylesheet" href="./js/style-IFWMH536.css" media="print" onload="this.media = 'all'" />
-    <noscript><link rel="stylesheet" href="./js/style-IFWMH536.css" /></noscript>
-    <link rel="modulepreload" href="./js/app-WCU7UA7E.js"><link rel="modulepreload" href="./js/chunk-U3A7VGZQ.js"><link rel="modulepreload" href="./js/chunk-XDZMJLO5.js"><link rel="modulepreload" href="./js/chunk-LCITLYQ5.js"><link rel="modulepreload" href="./js/chunk-N3NKJPVH.js"><link rel="modulepreload" href="./js/chunk-YNACEPCK.js"><link rel="modulepreload" href="./js/chunk-B7EMCG6N.js"><link rel="modulepreload" href="./js/chunk-RDXDHIHO.js"><link rel="modulepreload" href="./js/chunk-KQIUJHWE.js"><link rel="modulepreload" href="./js/chunk-TTS7X4Z3.js"><link rel="modulepreload" href="./js/chunk-MOFPNJ7S.js"><script>(()=>{let id;try{id=JSON.parse(localStorage.getItem('baza-demo'))?.selectedVehicle}catch{}const cars={"strizh":"./assets/vehicles/strizh.glb.gz","iskra":"./assets/vehicles/iskra.glb.gz","vikhr":"./assets/vehicles/vikhr.glb.gz","volk":"./assets/vehicles/volk.glb.gz","grif":"./assets/vehicles/grif.glb.gz","berkut":"./assets/vehicles/berkut.glb.gz","bastion":"./assets/vehicles/bastion.glb.gz","nosorog":"./assets/vehicles/nosorog.glb.gz","monolit":"./assets/vehicles/monolit.glb.gz","phantom":"./assets/vehicles/phantom.glb.gz","mirage":"./assets/vehicles/mirage.glb.gz","lis":"./assets/vehicles/lis.glb.gz","pulsar":"./assets/vehicles/pulsar.glb.gz","moroz":"./assets/vehicles/moroz.glb.gz","sfera":"./assets/vehicles/sfera.glb.gz"},link=document.createElement('link');link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.href=Object.hasOwn(cars,id)?cars[id]:cars.strizh;document.head.append(link)})();</script>
+    <link id="gameStyle" rel="stylesheet" href="./js/style-CWPSVD2X.css" media="print" onload="this.media = 'all'" />
+    <noscript><link rel="stylesheet" href="./js/style-CWPSVD2X.css" /></noscript>
+    <link rel="modulepreload" href="./js/app-72Q3BCWF.js"><link rel="modulepreload" href="./js/chunk-BL7JK3Z3.js"><link rel="modulepreload" href="./js/chunk-KQIUJHWE.js"><link rel="modulepreload" href="./js/chunk-JBVJBYW5.js"><link rel="modulepreload" href="./js/chunk-KVPXHUPU.js"><link rel="modulepreload" href="./js/chunk-NWZKZBUO.js"><link rel="modulepreload" href="./js/chunk-XDZMJLO5.js"><link rel="modulepreload" href="./js/chunk-WZVUX6XK.js"><link rel="modulepreload" href="./js/chunk-XMES74OJ.js"><link rel="modulepreload" href="./js/chunk-M65H3UZ7.js"><link rel="modulepreload" href="./js/chunk-DMVLAYNL.js"><link rel="modulepreload" href="./js/chunk-MELHTU25.js"><link rel="modulepreload" href="./js/chunk-ICP5ZEBY.js"><script>(()=>{let id;try{id=JSON.parse(localStorage.getItem('baza-demo'))?.selectedVehicle}catch{}const cars={"strizh":"./assets/vehicles/strizh.glb.gz","iskra":"./assets/vehicles/iskra.glb.gz","vikhr":"./assets/vehicles/vikhr.glb.gz","volk":"./assets/vehicles/volk.glb.gz","grif":"./assets/vehicles/grif.glb.gz","berkut":"./assets/vehicles/berkut.glb.gz","bastion":"./assets/vehicles/bastion.glb.gz","nosorog":"./assets/vehicles/nosorog.glb.gz","monolit":"./assets/vehicles/monolit.glb.gz","phantom":"./assets/vehicles/phantom.glb.gz","mirage":"./assets/vehicles/mirage.glb.gz","lis":"./assets/vehicles/lis.glb.gz","pulsar":"./assets/vehicles/pulsar.glb.gz","moroz":"./assets/vehicles/moroz.glb.gz","sfera":"./assets/vehicles/sfera.glb.gz"},link=document.createElement('link');link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.href=Object.hasOwn(cars,id)?cars[id]:cars.strizh;document.head.append(link)})();</script>
   </head>
   <body>
     <div id="startupLoading" role="status" aria-live="polite">
@@ -139,10 +139,13 @@
       </header>
       <section id="info" aria-live="polite"></section>
       <div id="arenaTabs" hidden></div>
-      <section id="pilotPanel" aria-label="Экипировка пилота" hidden>
+      <section id="pilotPanel" aria-label="Персонажи" hidden>
+        <div id="characterModes" role="group" aria-label="Раздел персонажей">
+          <button type="button" id="pilotTab" aria-pressed="true">Пилот <span>07</span></button>
+          <button type="button" id="fighterTab" aria-pressed="false">Бойцы <span>9 / 15</span></button>
+        </div>
         <div class="pilotTitle">
-          <div class="garage-eyebrow">Пилот <span>07</span></div>
-          <h1>САПСАН</h1>
+          <h1 id="characterTitle">САПСАН</h1>
         </div>
         <div id="pilotTurn" role="group" aria-label="Поворот персонажа">
           <button type="button" id="pilotLeft" aria-label="Повернуть влево">
@@ -164,6 +167,22 @@
           <div>Цвет экипировки <span id="pilotColor" aria-live="polite"></span></div>
           <div id="pilotColors" role="group" aria-label="Цвет экипировки"></div>
         </div>
+        <div id="fighterPreviewPanel" hidden>
+          <div><span id="fighterPreviewStatus" role="status"></span><span id="fighterIndex"></span></div>
+          <div class="fighterPicker">
+            <button type="button" id="fighterPrev" aria-label="Предыдущий боец">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+            <label>
+              Все бойцы <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              <select id="fighterPreviewSelect" aria-label="Выбрать бойца"></select>
+            </label>
+            <button type="button" id="fighterNext" aria-label="Следующий боец">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+            <button type="button" id="fighterStep" aria-label="Показать походку" disabled>Шаг</button>
+          </div>
+        </div>
         <div class="pilotActions">
           <button id="pilotSalute" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -172,6 +191,10 @@
               />
             </svg>
             Приветствие
+          </button>
+          <button id="fighterPreviewAbility" type="button" hidden disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 12 8-12 8Z" /></svg>
+            <span>Приём</span>
           </button>
           <button id="pilotZoom" type="button" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -344,6 +367,8 @@
       <footer>
         <span id="hint">Потяни мышью, чтобы повернуть камеру · колёсико меняет масштаб</span>
         <div class="footer-actions">
+          <button id="toCar" type="button" hidden>К машине</button>
+          <button id="cabin" type="button" aria-pressed="false" hidden>Салон</button>
           <button id="mapButton" type="button">Карта</button><button id="walk">Прогулка</button
           ><button id="drive" type="button" hidden>За руль</button>
         </div>
@@ -447,7 +472,7 @@
         </details>
         <section class="app-settings">
           <p id="appStatus" role="status">Проверяем файлы игры…</p>
-          <button id="saveOffline" type="button" hidden>Сохранить для игры без сети · 97 МБ</button
+          <button id="saveOffline" type="button" hidden>Сохранить для игры без сети · 145 МБ</button
           ><button id="checkUpdate" type="button" disabled>Проверить обновления</button>
         </section>
       </dialog>
@@ -478,7 +503,7 @@
         );
       })();
     </script>
-    <script type="module" src="./js/app-WCU7UA7E.js"></script>
+    <script type="module" src="./js/app-72Q3BCWF.js"></script>
     <script type="module" src="./js/install-2MFFB2CX.js"></script>
   </body>
 </html>

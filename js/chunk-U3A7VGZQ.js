@@ -1,1 +1,0 @@
-function u(e,a,r,h,i){for(let n=1;n<=12;n++){let o=n/12,s=(1-o)*e.x+o*r.x,f=(1-o)*e.z+o*r.z,c=(1-o)*(a+1.55)+o*r.y,x=Math.max(.24,(n-1)/12);if(c<i(s,f)+.55)return x;for(let t of h)if(!(t.destroyed||Math.abs(s-t.x)>=t.width/2+.24||Math.abs(f-t.z)>=t.depth/2+.24)&&c<i(t.x,t.z)+(t.height||3.5)+.28)return x}return 1}export{u as a};
