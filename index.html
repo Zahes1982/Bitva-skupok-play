@@ -58,9 +58,9 @@
         }
       }
     </style>
-    <link id="gameStyle" rel="stylesheet" href="./js/style-CWPSVD2X.css" media="print" onload="this.media = 'all'" />
-    <noscript><link rel="stylesheet" href="./js/style-CWPSVD2X.css" /></noscript>
-    <link rel="modulepreload" href="./js/app-72Q3BCWF.js"><link rel="modulepreload" href="./js/chunk-BL7JK3Z3.js"><link rel="modulepreload" href="./js/chunk-KQIUJHWE.js"><link rel="modulepreload" href="./js/chunk-JBVJBYW5.js"><link rel="modulepreload" href="./js/chunk-KVPXHUPU.js"><link rel="modulepreload" href="./js/chunk-NWZKZBUO.js"><link rel="modulepreload" href="./js/chunk-XDZMJLO5.js"><link rel="modulepreload" href="./js/chunk-WZVUX6XK.js"><link rel="modulepreload" href="./js/chunk-XMES74OJ.js"><link rel="modulepreload" href="./js/chunk-M65H3UZ7.js"><link rel="modulepreload" href="./js/chunk-DMVLAYNL.js"><link rel="modulepreload" href="./js/chunk-MELHTU25.js"><link rel="modulepreload" href="./js/chunk-ICP5ZEBY.js"><script>(()=>{let id;try{id=JSON.parse(localStorage.getItem('baza-demo'))?.selectedVehicle}catch{}const cars={"strizh":"./assets/vehicles/strizh.glb.gz","iskra":"./assets/vehicles/iskra.glb.gz","vikhr":"./assets/vehicles/vikhr.glb.gz","volk":"./assets/vehicles/volk.glb.gz","grif":"./assets/vehicles/grif.glb.gz","berkut":"./assets/vehicles/berkut.glb.gz","bastion":"./assets/vehicles/bastion.glb.gz","nosorog":"./assets/vehicles/nosorog.glb.gz","monolit":"./assets/vehicles/monolit.glb.gz","phantom":"./assets/vehicles/phantom.glb.gz","mirage":"./assets/vehicles/mirage.glb.gz","lis":"./assets/vehicles/lis.glb.gz","pulsar":"./assets/vehicles/pulsar.glb.gz","moroz":"./assets/vehicles/moroz.glb.gz","sfera":"./assets/vehicles/sfera.glb.gz"},link=document.createElement('link');link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.href=Object.hasOwn(cars,id)?cars[id]:cars.strizh;document.head.append(link)})();</script>
+    <link id="gameStyle" rel="stylesheet" href="./js/style-V5XS264K.css" media="print" onload="this.media = 'all'" />
+    <noscript><link rel="stylesheet" href="./js/style-V5XS264K.css" /></noscript>
+    <link rel="modulepreload" href="./js/app-5SXWRXQJ.js"><link rel="modulepreload" href="./js/chunk-BL7JK3Z3.js"><link rel="modulepreload" href="./js/chunk-KQIUJHWE.js"><link rel="modulepreload" href="./js/chunk-JBVJBYW5.js"><link rel="modulepreload" href="./js/chunk-KVPXHUPU.js"><link rel="modulepreload" href="./js/chunk-N6G45TRF.js"><link rel="modulepreload" href="./js/chunk-XDZMJLO5.js"><link rel="modulepreload" href="./js/chunk-D5GS3FET.js"><link rel="modulepreload" href="./js/chunk-XMES74OJ.js"><link rel="modulepreload" href="./js/chunk-M65H3UZ7.js"><link rel="modulepreload" href="./js/chunk-DMVLAYNL.js"><link rel="modulepreload" href="./js/chunk-MELHTU25.js"><link rel="modulepreload" href="./js/chunk-ICP5ZEBY.js"><script>(()=>{let id;try{id=JSON.parse(localStorage.getItem('baza-demo'))?.selectedVehicle}catch{}const cars={"strizh":"./assets/vehicles/strizh.glb.gz","iskra":"./assets/vehicles/iskra.glb.gz","vikhr":"./assets/vehicles/vikhr.glb.gz","volk":"./assets/vehicles/volk.glb.gz","grif":"./assets/vehicles/grif.glb.gz","berkut":"./assets/vehicles/berkut.glb.gz","bastion":"./assets/vehicles/bastion.glb.gz","nosorog":"./assets/vehicles/nosorog.glb.gz","monolit":"./assets/vehicles/monolit.glb.gz","phantom":"./assets/vehicles/phantom.glb.gz","mirage":"./assets/vehicles/mirage.glb.gz","lis":"./assets/vehicles/lis.glb.gz","pulsar":"./assets/vehicles/pulsar.glb.gz","moroz":"./assets/vehicles/moroz.glb.gz","sfera":"./assets/vehicles/sfera.glb.gz"},link=document.createElement('link');link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.href=Object.hasOwn(cars,id)?cars[id]:cars.strizh;document.head.append(link)})();</script>
   </head>
   <body>
     <div id="startupLoading" role="status" aria-live="polite">
@@ -143,6 +143,7 @@
         <div id="characterModes" role="group" aria-label="Раздел персонажей">
           <button type="button" id="pilotTab" aria-pressed="true">Пилот <span>07</span></button>
           <button type="button" id="fighterTab" aria-pressed="false">Бойцы <span>9 / 15</span></button>
+          <button type="button" id="miraTab" aria-pressed="false">Мира</button>
         </div>
         <div class="pilotTitle">
           <h1 id="characterTitle">САПСАН</h1>
@@ -170,6 +171,7 @@
         <div id="fighterPreviewPanel" hidden>
           <div><span id="fighterPreviewStatus" role="status"></span><span id="fighterIndex"></span></div>
           <div class="fighterPicker">
+            <span id="guestName">Фаза</span>
             <button type="button" id="fighterPrev" aria-label="Предыдущий боец">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
             </button>
@@ -472,7 +474,7 @@
         </details>
         <section class="app-settings">
           <p id="appStatus" role="status">Проверяем файлы игры…</p>
-          <button id="saveOffline" type="button" hidden>Сохранить для игры без сети · 145 МБ</button
+          <button id="saveOffline" type="button" hidden>Сохранить для игры без сети · 206 МБ</button
           ><button id="checkUpdate" type="button" disabled>Проверить обновления</button>
         </section>
       </dialog>
@@ -503,7 +505,7 @@
         );
       })();
     </script>
-    <script type="module" src="./js/app-72Q3BCWF.js"></script>
+    <script type="module" src="./js/app-5SXWRXQJ.js"></script>
     <script type="module" src="./js/install-2MFFB2CX.js"></script>
   </body>
 </html>
