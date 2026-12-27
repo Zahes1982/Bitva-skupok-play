@@ -1,0 +1,4 @@
+Trophy Truck by vinish.dev (https://vinish.dev/free-3d-models/premium-off-road-racers), licensed CC BY 4.0: https://creativecommons.org/licenses/by/4.0/.
+Source file: https://vinish-characters.pages.dev/premium-off-road-racers/trophy-truck.glb
+Changes: cobalt, graphite and silver paint. Renamed Nosorog for the Yastrix game concept. Original LOD1, LOD2, animations and collision scene retained in nosorog.glb.
+Studio lighting preview: Studio Small 03 by Greg Zaal, Poly Haven, CC0 https://polyhaven.com/a/studio_small_03

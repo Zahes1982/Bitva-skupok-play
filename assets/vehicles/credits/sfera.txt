@@ -1,0 +1,4 @@
+Violet Bubble Supercar by vinish.dev (https://vinish.dev/free-3d-models/premium-modern-supercars), licensed CC BY 4.0 https://creativecommons.org/licenses/by/4.0/.
+Source GLB: https://vinish-characters.pages.dev/premium-modern-supercars/violet-bubble-supercar.glb
+Changes: jade metallic body and silver decorative metal, renamed Sfera for Yastrix. Original animations, LOD1, LOD2 and collision scene retained.
+Studio lighting preview: Studio Small 03 by Greg Zaal, Poly Haven, CC0 https://polyhaven.com/a/studio_small_03

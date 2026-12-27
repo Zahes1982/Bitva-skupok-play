@@ -1,0 +1,4 @@
+Sharp Yellow Wedge by vinish.dev (https://vinish.dev/free-3d-models/premium-modern-supercars), licensed CC BY 4.0: https://creativecommons.org/licenses/by/4.0/.
+Source file: https://vinish-characters.pages.dev/premium-modern-supercars/sharp-yellow-wedge.glb
+Changes: midnight violet-blue metallic body and graphite alloy wheels. Renamed Phantom for the Yastrix game concept. Original LOD1, LOD2, animations and collision scene retained in phantom.glb.
+Studio lighting preview: Studio Small 03 by Greg Zaal, Poly Haven, CC0 https://polyhaven.com/a/studio_small_03

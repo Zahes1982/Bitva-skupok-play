@@ -1,0 +1,4 @@
+Pearl Electric Supercar by vinish.dev (https://vinish.dev/free-3d-models/premium-modern-supercars), licensed CC BY 4.0 https://creativecommons.org/licenses/by/4.0/.
+Source GLB: https://vinish-characters.pages.dev/premium-modern-supercars/pearl-electric-supercar.glb
+Changes: ice-blue pearl metallic paint, renamed Mirage for the Yastrix game concept. Original animations, LOD1, LOD2 and collision scene retained in mirage.glb.
+Studio lighting preview: Studio Small 03 by Greg Zaal, Poly Haven, CC0 https://polyhaven.com/a/studio_small_03

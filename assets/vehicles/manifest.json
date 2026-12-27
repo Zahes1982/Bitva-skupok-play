@@ -1,0 +1,242 @@
+[
+  {
+    "id": "strizh",
+    "name": "Стриж",
+    "model": "strizh.glb",
+    "stats": {
+      "speed": 9,
+      "acceleration": 8,
+      "maneuverability": 7,
+      "protection": 3,
+      "impact": 3
+    },
+    "ability": "Короткое ускорение",
+    "credit": "© 2015, Khronos Group, Khronos logo. © 2017, Khronos Group, 3D Commerce logo. Asset is CC BY 4.0 International, created by Eric Chadwick of Darmstadt Graphics Group GmbH, 2024",
+    "levels": 1,
+    "size": 11778772
+  },
+  {
+    "id": "iskra",
+    "name": "Искра",
+    "model": "iskra.glb",
+    "stats": {
+      "speed": 8,
+      "acceleration": 9,
+      "maneuverability": 8,
+      "protection": 2,
+      "impact": 3
+    },
+    "ability": "Стартовый рывок на малой скорости",
+    "credit": "\"Track Day Coupe\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+    "levels": 1,
+    "size": 4041852
+  },
+  {
+    "id": "vikhr",
+    "name": "Вихрь",
+    "model": "vikhr.glb",
+    "stats": {
+      "speed": 8,
+      "acceleration": 7,
+      "maneuverability": 9,
+      "protection": 3,
+      "impact": 3
+    },
+    "ability": "Короткое усиление манёвренности",
+    "credit": "\"Rally Hatchback\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+    "levels": 1,
+    "size": 4105276
+  },
+  {
+    "id": "volk",
+    "name": "Волк",
+    "model": "volk.glb",
+    "stats": {
+      "speed": 7,
+      "acceleration": 7,
+      "maneuverability": 6,
+      "protection": 5,
+      "impact": 5
+    },
+    "ability": "Временное улучшение сцепления",
+    "credit": "\"Luxury SUV\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+    "levels": 1,
+    "size": 4459392
+  },
+  {
+    "id": "grif",
+    "name": "Гриф",
+    "model": "grif.glb",
+    "stats": {
+      "speed": 7,
+      "acceleration": 5,
+      "maneuverability": 7,
+      "protection": 6,
+      "impact": 5
+    },
+    "ability": "Восстановление управления после столкновения",
+    "credit": "\"Sport Sedan\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+    "levels": 1,
+    "size": 3978008
+  },
+  {
+    "id": "berkut",
+    "name": "Беркут",
+    "model": "berkut.glb",
+    "stats": {
+      "speed": 6,
+      "acceleration": 8,
+      "maneuverability": 6,
+      "protection": 5,
+      "impact": 5
+    },
+    "ability": "Ускорение на средней скорости",
+    "credit": "\"Muscle Coupe\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+    "levels": 1,
+    "size": 4086972
+  },
+  {
+    "id": "bastion",
+    "name": "Бастион",
+    "model": "bastion.glb",
+    "stats": {
+      "speed": 4,
+      "acceleration": 4,
+      "maneuverability": 5,
+      "protection": 9,
+      "impact": 8
+    },
+    "ability": "Временное снижение урона за счёт скорости",
+    "credit": "\"Boxy Off-Roader\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+    "levels": 1,
+    "size": 5009276
+  },
+  {
+    "id": "nosorog",
+    "name": "Носорог",
+    "model": "nosorog.glb",
+    "stats": {
+      "speed": 5,
+      "acceleration": 4,
+      "maneuverability": 4,
+      "protection": 8,
+      "impact": 9
+    },
+    "ability": "Короткое игровое усиление отталкивания",
+    "credit": "\"Trophy Truck\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+    "levels": 4,
+    "size": 15724444
+  },
+  {
+    "id": "monolit",
+    "name": "Монолит",
+    "model": "monolit.glb",
+    "stats": {
+      "speed": 4,
+      "acceleration": 6,
+      "maneuverability": 4,
+      "protection": 8,
+      "impact": 8
+    },
+    "ability": "Устойчивость к отталкиванию, снижение манёвренности",
+    "credit": "\"VIP Luxury Van\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+    "levels": 4,
+    "size": 7492376
+  },
+  {
+    "id": "phantom",
+    "name": "Фантом",
+    "model": "phantom.glb",
+    "stats": {
+      "speed": 6,
+      "acceleration": 8,
+      "maneuverability": 8,
+      "protection": 4,
+      "impact": 4
+    },
+    "ability": "Краткая визуальная копия без коллизий",
+    "credit": "\"Sharp Yellow Wedge\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+    "levels": 4,
+    "size": 6192916
+  },
+  {
+    "id": "mirage",
+    "name": "Мираж",
+    "model": "mirage.glb",
+    "stats": {
+      "speed": 7,
+      "acceleration": 6,
+      "maneuverability": 8,
+      "protection": 5,
+      "impact": 4
+    },
+    "ability": "Краткая визуальная дымовая завеса",
+    "credit": "\"Pearl Electric Supercar\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+    "levels": 4,
+    "size": 5785068
+  },
+  {
+    "id": "lis",
+    "name": "Лис",
+    "model": "lis.glb",
+    "stats": {
+      "speed": 6,
+      "acceleration": 6,
+      "maneuverability": 9,
+      "protection": 5,
+      "impact": 4
+    },
+    "ability": "Стабилизация после торможения",
+    "credit": "\"Green Modern Classic\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+    "levels": 4,
+    "size": 5914304
+  },
+  {
+    "id": "pulsar",
+    "name": "Пульсар",
+    "model": "pulsar.glb",
+    "stats": {
+      "speed": 6,
+      "acceleration": 7,
+      "maneuverability": 6,
+      "protection": 6,
+      "impact": 5
+    },
+    "ability": "Краткий игровой запрет применения способностей рядом, без урона",
+    "credit": "\"Electric Luxury Fastback\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+    "levels": 4,
+    "size": 8256564
+  },
+  {
+    "id": "moroz",
+    "name": "Мороз",
+    "model": "moroz.glb",
+    "stats": {
+      "speed": 7,
+      "acceleration": 6,
+      "maneuverability": 5,
+      "protection": 6,
+      "impact": 6
+    },
+    "ability": "Кратковременное игровое поле замедления",
+    "credit": "\"Desert Performance Pickup\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+    "levels": 4,
+    "size": 10502256
+  },
+  {
+    "id": "sfera",
+    "name": "Сфера",
+    "model": "sfera.glb",
+    "stats": {
+      "speed": 5,
+      "acceleration": 7,
+      "maneuverability": 7,
+      "protection": 7,
+      "impact": 4
+    },
+    "ability": "Временный щит: снижает урон, не даёт неуязвимости",
+    "credit": "\"Violet Bubble Supercar\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+    "levels": 4,
+    "size": 5906444
+  }
+]

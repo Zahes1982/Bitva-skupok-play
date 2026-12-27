@@ -1,0 +1,7 @@
+Original model: Car Concept by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, published by KhronosGroup/glTF-Sample-Assets. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+License: https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/CarConcept/LICENSE.md
+Changes: teal/graphite paint, amber interior/brake calipers, blank license plate, steering wheel emblem removed. Original trademark logos not licensed and not intended for use in game.
+Studio lighting preview: Studio Small 03 by Greg Zaal, Poly Haven, CC0 https://polyhaven.com/a/studio_small_03
+
+Khronos and 3D Commerce tire-sidewall logos were also replaced by plain rubber color.

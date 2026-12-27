@@ -1,0 +1,768 @@
+{
+  "voice": "05",
+  "model": "Qwen3-TTS-12Hz-1.7B-Base",
+  "source": "Original synthesized audition 05; reference separated from our own stadium mix, no real person cloned.",
+  "source_reference": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "lines": [
+    {
+      "id": 1,
+      "text": "Сегодня принимаем только металлолом. Сдавать будете друг друга!",
+      "category": "idle"
+    },
+    {
+      "id": 2,
+      "text": "У кого стальные яйца? Сейчас проверим вместе с кузовом!",
+      "category": "idle"
+    },
+    {
+      "id": 3,
+      "text": "Кто приехал за победой, а кто за актом утилизации?",
+      "category": "idle"
+    },
+    {
+      "id": 4,
+      "text": "Педаль в пол! Остальное спишем в убытки.",
+      "category": "idle"
+    },
+    {
+      "id": 5,
+      "text": "Все сюда приехали красавцами. Посмотрим, кто таким уедет.",
+      "category": "idle"
+    },
+    {
+      "id": 6,
+      "text": "Осторожность оставьте в магазине. Здесь она стоит победы!",
+      "category": "idle"
+    },
+    {
+      "id": 7,
+      "text": "Кто первый зассыт, тот первый поедет на разборку.",
+      "category": "idle"
+    },
+    {
+      "id": 8,
+      "text": "Скупщики, хватит торговаться! Сегодня цену назначает бампер!",
+      "category": "idle"
+    },
+    {
+      "id": 9,
+      "text": "Вы что, блядь, на тест-драйве? Уничтожайте друг друга!",
+      "category": "idle"
+    },
+    {
+      "id": 10,
+      "text": "С таким темпом ты до пенсии собираешься побеждать?",
+      "category": "idle"
+    },
+    {
+      "id": 11,
+      "text": "Хрен ли ты его облизываешь? Он тебя не пожалеет.",
+      "category": "idle"
+    },
+    {
+      "id": 12,
+      "text": "Здесь нет друзей, партнёров и коллег. Здесь есть конкуренты!",
+      "category": "idle"
+    },
+    {
+      "id": 13,
+      "text": "Борт сложился! Сторговались без единого слова.",
+      "category": "hit"
+    },
+    {
+      "id": 14,
+      "text": "После такого удара оценщик сразу вызывает эвакуатор!",
+      "category": "hit"
+    },
+    {
+      "id": 15,
+      "text": "Удар в зад! Багажник открыли без ключа!",
+      "category": "hit"
+    },
+    {
+      "id": 16,
+      "text": "Разнёс так, что кузов теперь продаётся раздельно!",
+      "category": "hit"
+    },
+    {
+      "id": 17,
+      "text": "Подставил борт? Получи, сука, счёт!",
+      "category": "hit"
+    },
+    {
+      "id": 18,
+      "text": "Такую скидку не выбивают. Такую скидку выбивают вместе с дверью!",
+      "category": "hit"
+    },
+    {
+      "id": 19,
+      "text": "Вмяли в него ползарплаты за одну секунду!",
+      "category": "hit"
+    },
+    {
+      "id": 20,
+      "text": "Купил бы ты такое ведро? Нет? А разбить его — с удовольствием!",
+      "category": "hit"
+    },
+    {
+      "id": 21,
+      "text": "Это не авария. Это жёсткие условия сделки.",
+      "category": "hit"
+    },
+    {
+      "id": 22,
+      "text": "Влетел так, что ремонт дороже самой машины!",
+      "category": "hit"
+    },
+    {
+      "id": 23,
+      "text": "Страховая сейчас бы просто обанкротилась!",
+      "category": "hit"
+    },
+    {
+      "id": 24,
+      "text": "Пока ты выбирал траекторию, он оформлял тебя на списание.",
+      "category": "hit"
+    },
+    {
+      "id": 25,
+      "text": "Не бей красиво. Бей так, чтобы запомнил!",
+      "category": "hit"
+    },
+    {
+      "id": 26,
+      "text": "У этой машины осталось меньше жизни, чем у гарантийного талона от скупки.",
+      "category": "critical"
+    },
+    {
+      "id": 27,
+      "text": "Мотор дымит, а самомнение всё ещё работает!",
+      "category": "critical"
+    },
+    {
+      "id": 28,
+      "text": "Послушайте этот двигатель! Он уже молит об увольнении.",
+      "category": "critical"
+    },
+    {
+      "id": 29,
+      "text": "Этому ведру осталось пережить одну ошибку. И, судя по всему, оно её найдёт!",
+      "category": "critical"
+    },
+    {
+      "id": 30,
+      "text": "Кто-то сейчас доездится до оценки по весу.",
+      "category": "critical"
+    },
+    {
+      "id": 31,
+      "text": "Почти труп на колёсах, а всё ещё строит из себя хищника!",
+      "category": "critical"
+    },
+    {
+      "id": 32,
+      "text": "У тебя уже не гоночная машина. У тебя заявка на эвакуацию.",
+      "category": "critical"
+    },
+    {
+      "id": 33,
+      "text": "Здесь ремонт не предусмотрен. Только списание.",
+      "category": "critical"
+    },
+    {
+      "id": 34,
+      "text": "Мотор кипит, а самолюбие ещё не остыло!",
+      "category": "critical"
+    },
+    {
+      "id": 35,
+      "text": "Ещё один хороший удар — и сделка закрыта.",
+      "category": "critical"
+    },
+    {
+      "id": 36,
+      "text": "Минус один! Кто следующий решил избавиться от автомобиля?",
+      "category": "elimination"
+    },
+    {
+      "id": 37,
+      "text": "Приняли по цене лома! Следующий!",
+      "category": "elimination"
+    },
+    {
+      "id": 38,
+      "text": "Хотел выиграть турнир. Выиграл поездку на эвакуаторе.",
+      "category": "elimination"
+    },
+    {
+      "id": 39,
+      "text": "Вычёркиваем! Этот больше никому ничего не докажет.",
+      "category": "elimination"
+    },
+    {
+      "id": 40,
+      "text": "Один закончил смену. Премию получит эвакуатор.",
+      "category": "elimination"
+    },
+    {
+      "id": 41,
+      "text": "Разнесло нахрен! Даже на запчасти жалко!",
+      "category": "elimination"
+    },
+    {
+      "id": 42,
+      "text": "Он больше не конкурент. Он теперь имущество на списание.",
+      "category": "elimination"
+    },
+    {
+      "id": 43,
+      "text": "ДВОЕ! Один увезёт победу, другого увезут на каталке!",
+      "category": "final"
+    },
+    {
+      "id": 44,
+      "text": "Две машины! Один победитель! У второго будет время подумать!",
+      "category": "final"
+    },
+    {
+      "id": 45,
+      "text": "Никаких ничьих! Никаких скидок! Доламывайте эту технику!",
+      "category": "final"
+    },
+    {
+      "id": 46,
+      "text": "Оба приехали хозяевами. Сейчас один из вас станет экспонатом!",
+      "category": "final"
+    },
+    {
+      "id": 47,
+      "text": "Давайте, мать вашу, решайте, кто здесь хозяин!",
+      "category": "final"
+    },
+    {
+      "id": 48,
+      "text": "Победитель — [магазин]! Остальным соболезнования по железу!",
+      "category": "winner"
+    },
+    {
+      "id": 49,
+      "text": "Сегодня [магазин] скупил всю арену. Остальные отправились на уценку!",
+      "category": "winner"
+    },
+    {
+      "id": 50,
+      "text": "Не переживай. Ты проиграл честно. Просто конкурент оказался крепче, чем твоё самомнение.",
+      "category": "defeat"
+    },
+    {
+      "id": 51,
+      "text": "Какой мощный заход в задницу! Лысый из Brazzers не твой ученик?",
+      "category": "hit"
+    }
+  ],
+  "files": [
+    {
+      "name": "intro",
+      "text": "Пришло время показать, насколько ты крутой. Прибей всех соперников и останься один на арене. И пусть другие тебе завидуют!",
+      "sha256": "1394e715764bd4e7b3a6cc46ff2bd050be487c2eb34b5337c4f356044780ccaa",
+      "duration": 9.456,
+      "asr_similarity": 0.992
+    },
+    {
+      "name": "line-01",
+      "text": "Сегодня принимаем только металлолом. Сдавать будете друг друга!",
+      "sha256": "5cf9cb1bd5288b301c7a9263a9ffa3768d61871194503cb52ebf59d6c958bfc1",
+      "duration": 4.848,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-02",
+      "text": "У кого стальные яйца? Сейчас проверим вместе с кузовом!",
+      "sha256": "8b96c08196f54605e6a8de423c6f38204d71ea8fc658c49ed20df6d342a1f9e2",
+      "duration": 4.776,
+      "asr_similarity": 0.991
+    },
+    {
+      "name": "line-03",
+      "text": "Кто приехал за победой, а кто за актом утилизации?",
+      "sha256": "44e16cc77a90db5f58128fc2f6de7eaf0c308eec131694759d28c1b4a719bc3b",
+      "duration": 3.888,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-04",
+      "text": "Педаль в пол! Остальное спишем в убытки.",
+      "sha256": "05201eab2fcac113fdc780cca5d4727ec4e82a2f56c817db20de27e4b77e3ec8",
+      "duration": 3.984,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-05",
+      "text": "Все сюда приехали красавцами. Посмотрим, кто таким уедет.",
+      "sha256": "f1c94b87a6932e29863bb3887f32a47f25c77b4b0129db20b6b1ecf41d214e7a",
+      "duration": 5.304,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-06",
+      "text": "Осторожность оставьте в магазине. Здесь она стоит победы!",
+      "sha256": "d5072cb48df4d89a090140bbbea6b92f279fa526b88ffa05130b4277cdb1d40b",
+      "duration": 4.32,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-07",
+      "text": "Кто первый зассыт, тот первый поедет на разборку.",
+      "sha256": "ec87fcb2283779afd7bb8a5bb80cceb675b6428ff6413e6cd867307278c7cbbd",
+      "duration": 4.464,
+      "asr_similarity": 0.989
+    },
+    {
+      "name": "line-08",
+      "text": "Скупщики, хватит торговаться! Сегодня цену назначает бампер!",
+      "sha256": "79d59124fa9e514a43993a5a3844a9bbc08fa1c4c9db78bd82440d9df99c82ec",
+      "duration": 5.544,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-09",
+      "text": "Вы что, блядь, на тест-драйве? Уничтожайте друг друга!",
+      "sha256": "6d99df42c15047986939c812cc2afc6efaef7bac91df63e8133c879ed262c514",
+      "duration": 4.419,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-10",
+      "text": "С таким темпом ты до пенсии собираешься побеждать?",
+      "sha256": "f907e3c5a7578bb067417c06ba5d299d0275e2b8e598e2c8acbf236e9f9d2226",
+      "duration": 3.216,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-11",
+      "text": "Хрен ли ты его облизываешь? Он тебя не пожалеет.",
+      "sha256": "b8d633edc6725f4b4f9ce5b23f74997d96c6dbcec63b3e9e88ece6a316424d91",
+      "duration": 3.552,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-12",
+      "text": "Здесь нет друзей, партнёров и коллег. Здесь есть конкуренты!",
+      "sha256": "2dc2a11651883950b8ac24f7a7be3f999128a86a23e8c0d29206194fa10a5358",
+      "duration": 4.92,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-13",
+      "text": "Борт сложился! Сторговались без единого слова.",
+      "sha256": "eba03c35d0e6e2a0928c03a7ae9a0fb76d73ca3204fbcb404f0b5eeeaa1b9abf",
+      "duration": 3.528,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-14",
+      "text": "После такого удара оценщик сразу вызывает эвакуатор!",
+      "sha256": "eb9487d06feddcb08c037052b4a7dc72d5805dce65fdab22a87e35f7252b5ed3",
+      "duration": 4.464,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-15",
+      "text": "Удар в зад! Багажник открыли без ключа!",
+      "sha256": "4c8ea58df8331c6763b8cddd23520d50ab184d514a09086ef76567fc5cf45884",
+      "duration": 3.816,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-16",
+      "text": "Разнёс так, что кузов теперь продаётся раздельно!",
+      "sha256": "008ecaa035271356043c5749d4b617739ddb7012954165efa5849f1514d83c95",
+      "duration": 3.744,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-17",
+      "text": "Подставил борт? Получи, сука, счёт!",
+      "sha256": "9e21305361c78219f0faa198bf7f09353796f712fa56fe330decfa83ce92cdbf",
+      "duration": 2.928,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-18",
+      "text": "Такую скидку не выбивают. Такую скидку выбивают вместе с дверью!",
+      "sha256": "8191c5bb70538dc344b292194c2e30ff03946b714ea17b35ef5206dd6932b47a",
+      "duration": 5.808,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-19",
+      "text": "Вмяли в него ползарплаты за одну секунду!",
+      "sha256": "aee7ea67a3c37b63e37c80202a476482369f9b4747befcd3d241aa0f90f68637",
+      "duration": 3.144,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-20",
+      "text": "Купил бы ты такое ведро? Нет? А разбить его — с удовольствием!",
+      "sha256": "4236790fecc3a80deeff1c73fbe7228e80bb035a71d6ee2e19a397862afa20de",
+      "duration": 6.024,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-21",
+      "text": "Это не авария. Это жёсткие условия сделки.",
+      "sha256": "2482da5fab2a913c3819b027a83a858944ed453d36844b754db4972b867003f2",
+      "duration": 3.72,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-22",
+      "text": "Влетел так, что ремонт дороже самой машины!",
+      "sha256": "b103992a10a9589b61344c6651dd56f4bce7058c406ed23b62794e2693969e08",
+      "duration": 3.312,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-23",
+      "text": "Страховая сейчас бы просто обанкротилась!",
+      "sha256": "6aa5f34beb7b2f3d08c38f8692c01ebc2b86827773eb858506a12fd1f6d3dde4",
+      "duration": 2.928,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-24",
+      "text": "Пока ты выбирал траекторию, он оформлял тебя на списание.",
+      "sha256": "23283b34fb422b58e2f85bbb1b4e041a27c15a87403455fcaee39af8e55297e2",
+      "duration": 4.92,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-25",
+      "text": "Не бей красиво. Бей так, чтобы запомнил!",
+      "sha256": "5200198e77f4ff1e32b5704d8420ec39768d840e00ad45b55461bcedd5bfa4ba",
+      "duration": 3.504,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-26",
+      "text": "У этой машины осталось меньше жизни, чем у гарантийного талона от скупки.",
+      "sha256": "67311b1079796e400c6ddd9303b0772271a04ee7651d09a35ec8ef88ae06bd14",
+      "duration": 5.544,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-27",
+      "text": "Мотор дымит, а самомнение всё ещё работает!",
+      "sha256": "589234febcdddfa2649fc8846abb5edb20ed09bf1bab319839967c3b987e7582",
+      "duration": 3.552,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-28",
+      "text": "Послушайте этот двигатель! Он уже молит об увольнении.",
+      "sha256": "4a7a28830c81cea600cf1fc671ef8bdbd3fc6e7e202df8bf132b38be13720305",
+      "duration": 4.2,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-29",
+      "text": "Этому ведру осталось пережить одну ошибку. И, судя по всему, оно её найдёт!",
+      "sha256": "9b4ac8728cbb890a57a2e4524e5177cd7121a43b476a565d5a4af02be50280cf",
+      "duration": 6.624,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-30",
+      "text": "Кто-то сейчас доездится до оценки по весу.",
+      "sha256": "7730f14d18d5da1cd2b0667ca96976ef640f4185ff8b5ac9ea6cb0c747d90cff",
+      "duration": 3.672,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-31",
+      "text": "Почти труп на колёсах, а всё ещё строит из себя хищника!",
+      "sha256": "4a934727a38881bf2e6de103cf793803e50e56904d5d44d8c39850e92c5e2c02",
+      "duration": 5.016,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-32",
+      "text": "У тебя уже не гоночная машина. У тебя заявка на эвакуацию.",
+      "sha256": "eb5096988faea92a5b38b06b3aa90da435e404e7096b037d0a16a3cccf458046",
+      "duration": 5.358,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-33",
+      "text": "Здесь ремонт не предусмотрен. Только списание.",
+      "sha256": "eb4e546870ee8f2796e29c9708f4ec1e20e89d178629542c3f0bdde730a8921b",
+      "duration": 4.08,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-34",
+      "text": "Мотор кипит, а самолюбие ещё не остыло!",
+      "sha256": "dbf4d9873ac0e5cd382267f5c158361f5069f5ba40e2d95876d0f5f2fce8ec3d",
+      "duration": 3.432,
+      "asr_similarity": 0.986
+    },
+    {
+      "name": "line-35",
+      "text": "Ещё один хороший удар — и сделка закрыта.",
+      "sha256": "f318f0be0b8f5bbcc7a8e43622b4555e3878c625b388d48e000beba955a89224",
+      "duration": 3.552,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-36",
+      "text": "Минус один! Кто следующий решил избавиться от автомобиля?",
+      "sha256": "2745a0a18d6ffe4a1ca576058d4e182af111a331d42bf057bf014adf4ae3951d",
+      "duration": 4.704,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-37",
+      "text": "Приняли по цене лома! Следующий!",
+      "sha256": "fe305e6c89915e95f127997d0c33f38ee50f21a2b28c8211f4eb171820278161",
+      "duration": 3.888,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-38",
+      "text": "Хотел выиграть турнир. Выиграл поездку на эвакуаторе.",
+      "sha256": "9ea84cf1639d9be1f6d81774128f3eeeef764086f9606b7c7f6e65481e8e6d69",
+      "duration": 4.488,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-39",
+      "text": "Вычёркиваем! Этот больше никому ничего не докажет.",
+      "sha256": "7f116ac0956770cdf89b6d1f8798e34a70290a5c73d0d47c96d121206baa389e",
+      "duration": 4.152,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-40",
+      "text": "Один закончил смену. Премию получит эвакуатор.",
+      "sha256": "ab77205ce007a0d449a53cbc50215b8a4b1ba63408999faf6dee57c660131b81",
+      "duration": 3.984,
+      "asr_similarity": 0.977
+    },
+    {
+      "name": "line-41",
+      "text": "Разнесло нахрен! Даже на запчасти жалко!",
+      "sha256": "6152891bc68e654db386f4bd968a306cb025168484de90fd74459c2132426b2c",
+      "duration": 4.128,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-42",
+      "text": "Он больше не конкурент. Он теперь имущество на списание.",
+      "sha256": "54ea012f7498e9328f3b6921bdc8873c45e74808dcae76ada4f21d97dc4ac154",
+      "duration": 4.704,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-43",
+      "text": "ДВОЕ! Один увезёт победу, другого увезут на каталке!",
+      "sha256": "d8f746e9a586c2a0a9ce89c8d749cfa352e2537de76736566760b50e4480b0aa",
+      "duration": 4.968,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-44",
+      "text": "Две машины! Один победитель! У второго будет время подумать!",
+      "sha256": "7ec49f6fc4495aba3aff027400ccd769ee919f9eab225fea3847347e6dde0359",
+      "duration": 5.736,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-45",
+      "text": "Никаких ничьих! Никаких скидок! Доламывайте эту технику!",
+      "sha256": "e2c6b32a31641183778168fa02fc2cf6f48e3a63b1c28e1c04654836f0298466",
+      "duration": 5.472,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-46",
+      "text": "Оба приехали хозяевами. Сейчас один из вас станет экспонатом!",
+      "sha256": "b132b3945f0e891fb19192627c174a7ee5d6198524148b3d9470d395656677a2",
+      "duration": 4.776,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-47",
+      "text": "Давайте, мать вашу, решайте, кто здесь хозяин!",
+      "sha256": "02c6a8503adfcfb95a6bc4d8cf0b751cc1d196a1bb7f124bc086628ff5ae45db",
+      "duration": 4.584,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-50",
+      "text": "Не переживай. Ты проиграл честно. Просто конкурент оказался крепче, чем твоё самомнение.",
+      "sha256": "b5193c17f8de28eed5ae654146e6c00df97b641021ded19c3b982b494691c4ee",
+      "duration": 7.008,
+      "asr_similarity": 0.988
+    },
+    {
+      "name": "line-48-0",
+      "text": "Победитель — Комиссионный Дом Океан! Остальным соболезнования по железу!",
+      "sha256": "26d58e13c7a9c5457e887fb21a23b1dc99246f44969db27991c50ddee4b8d4bb",
+      "duration": 5.256,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-48-1",
+      "text": "Победитель — Купи-продай! Остальным соболезнования по железу!",
+      "sha256": "923c7631d600dae292470d6a73c12adcc76767582715744029a5bf5ae4da8621",
+      "duration": 5.928,
+      "asr_similarity": 0.982
+    },
+    {
+      "name": "line-48-2",
+      "text": "Победитель — Скупка Экспресс! Остальным соболезнования по железу!",
+      "sha256": "4390a6f63d08222a7cdbca06544dc85d9b7541a2daca029144cc7be6b50d662f",
+      "duration": 5.352,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-48-3",
+      "text": "Победитель — Ломбард Доверие! Остальным соболезнования по железу!",
+      "sha256": "136194e6da11a60d6e6a1ba18504e02d20106c9cbe22a5424599b3c09dfaeed3",
+      "duration": 5.016,
+      "asr_similarity": 0.984
+    },
+    {
+      "name": "line-48-4",
+      "text": "Победитель — Гуд скупка! Остальным соболезнования по железу!",
+      "sha256": "0403bc2ed5ed875fadd75029e2f5fa37e47e80465ca0371b34d65ebc9f6f8d80",
+      "duration": 4.848,
+      "asr_similarity": 0.991
+    },
+    {
+      "name": "line-48-5",
+      "text": "Победитель — Скупка про! Остальным соболезнования по железу!",
+      "sha256": "bf0e92e9b6519087fe40fe74070a1a6984c68cc17c81e45a72f2b6e806651cb6",
+      "duration": 4.776,
+      "asr_similarity": 0.973
+    },
+    {
+      "name": "line-48-6",
+      "text": "Победитель — Сундук! Остальным соболезнования по железу!",
+      "sha256": "b3c7e857db5ef3ccaaf6d77b36e3f4a00ef3461e236f633c91df2aa115eabd4c",
+      "duration": 4.224,
+      "asr_similarity": 0.981
+    },
+    {
+      "name": "line-48-7",
+      "text": "Победитель — Победа! Остальным соболезнования по железу!",
+      "sha256": "a14c1b2d3861ae051ece7d7954c66a275978ba67d6ccc3048a5d999eb941a3df",
+      "duration": 4.872,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-49-0",
+      "text": "Сегодня Комиссионный Дом Океан скупил всю арену. Остальные отправились на уценку!",
+      "sha256": "5011f39e55c21a81b58609f5cfd7edbca5a1ea0687d4d37fd3e2203a29647cd0",
+      "duration": 8.496,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-49-1",
+      "text": "Сегодня Купи-продай скупил всю арену. Остальные отправились на уценку!",
+      "sha256": "0ffe475c806d6e4222873eda8300d830a5f95f46381a9b563ca426e01889ebe0",
+      "duration": 6.048,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-49-2",
+      "text": "Сегодня Скупка Экспресс скупил всю арену. Остальные отправились на уценку!",
+      "sha256": "e09eeb4983b8f27bc6f5b0d350524b65c749a0ee7bcf09a06d706001d678f619",
+      "duration": 6.144,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-49-3",
+      "text": "Сегодня Ломбард Доверие скупил всю арену. Остальные отправились на уценку!",
+      "sha256": "5c9680416b78bf73118c09449bb0214b5ed211717ad4a72ce97f0c41d85074ab",
+      "duration": 6.528,
+      "asr_similarity": 0.986
+    },
+    {
+      "name": "line-49-4",
+      "text": "Сегодня Гуд скупка скупил всю арену. Остальные отправились на уценку!",
+      "sha256": "156429e9af2952cff864efbd23754644f0e50091496a466cc0548c3d92fb0fd0",
+      "duration": 6.48,
+      "asr_similarity": 0.985
+    },
+    {
+      "name": "line-49-5",
+      "text": "Сегодня Скупка про скупил всю арену. Остальные отправились на уценку!",
+      "sha256": "d35eb95773d502310f944d1c3ffc2bdfa43e118cb00b3f8a85c1fda6fb60cfe8",
+      "duration": 5.952,
+      "asr_similarity": 0.992
+    },
+    {
+      "name": "line-49-6",
+      "text": "Сегодня Сундук скупил всю арену. Остальные отправились на уценку!",
+      "sha256": "0bc8f6f3b67e9c41ebe2da1ece39cecbd4e11cbf4146cf721e5f2dcd85b4afe7",
+      "duration": 5.52,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-49-7",
+      "text": "Сегодня Победа скупил всю арену. Остальные отправились на уценку!",
+      "sha256": "546d29ffe5ab2dd498d077a30713cb3033e02810f9f2609b2466471fc58770d1",
+      "duration": 5.16,
+      "asr_similarity": 1
+    },
+    {
+      "name": "line-51",
+      "text": "Какой мощный заход в задницу! Лысый из Brazzers не твой ученик?",
+      "sha256": "171e6039a263265cf5cd8daab1c2a4ad5649048287d66f91deff7024432fdb6d",
+      "duration": 5.568,
+      "asr_similarity": 1
+    }
+  ],
+  "revision_2026_12_26": {
+    "changed_lines": [
+      11,
+      25,
+      26,
+      35,
+      43,
+      45,
+      51
+    ],
+    "reference_sha256": "c6b8c6afde87c260edf67d4fa42d09ec7b524465f56b99ea5b069532de8e3e6d",
+    "synthesis_model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+    "asr": "Whisper small; line 26 independently verified by Whisper medium without a transcript hint. All seven normalized transcripts match."
+  },
+  "revision_prosody_2026_12_26": {
+    "changed_lines": [
+      9
+    ],
+    "source": "Original Qwen voice5 reference; whole natural resynthesis without pitch/time/EQ; owner approved 14:16 MSK",
+    "asr": "Whisper unconstrained exact",
+    "test_rms_db": -14.4,
+    "drive_rms_db": -11.9,
+    "final_e_rms_db": -14.7,
+    "test_pitch_hz": 238,
+    "drive_pitch_hz": 282,
+    "final_e_pitch_hz": 210
+  },
+  "revision_pronunciation_2026_12_26": {
+    "changed_lines": [
+      32
+    ],
+    "source": "Original Qwen voice5 reference; whole natural resynthesis without pitch/time/EQ",
+    "asr": "Whisper unconstrained exact",
+    "stress": "зая́вка",
+    "za_duration_ms": 100,
+    "ya_duration_ms": 140,
+    "ka_duration_ms": 90,
+    "za_pitch_hz": 267,
+    "ya_pitch_hz": 304,
+    "ka_pitch_hz": 286
+  }
+}

@@ -1,0 +1,4 @@
+Green Modern Classic by vinish.dev (https://vinish.dev/free-3d-models/premium-modern-supercars), licensed CC BY 4.0 https://creativecommons.org/licenses/by/4.0/.
+Source GLB: https://vinish-characters.pages.dev/premium-modern-supercars/green-modern-classic.glb
+Changes: copper metallic body and dark alloy wheel accents, renamed Lis for Yastrix. Original animations, LOD1, LOD2 and collision scene retained.
+Studio lighting preview: Studio Small 03 by Greg Zaal, Poly Haven, CC0 https://polyhaven.com/a/studio_small_03

@@ -1,0 +1,4 @@
+Muscle Coupe by vinish.dev (https://vinish.dev/free-3d-models/realistic-cars), licensed CC BY 4.0: https://creativecommons.org/licenses/by/4.0/.
+Source file: https://models.vinish.dev/realistic-cars/muscle-coupe.glb
+Changes: gold metallic body and graphite racing stripes. Renamed Berkut for the Yastrix game concept.
+Studio lighting preview: Studio Small 03 by Greg Zaal, Poly Haven, CC0 https://polyhaven.com/a/studio_small_03

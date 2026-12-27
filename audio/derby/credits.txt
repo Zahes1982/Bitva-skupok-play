@@ -1,0 +1,8 @@
+Game speech: 44 original Russian lines, synthesized offline with Piper TTS and ru_RU-dmitri-medium (CC0 voice dataset), https://huggingface.co/rhasspy/piper-voices/blob/main/ru/ru_RU/dmitri/medium/MODEL_CARD. No voice clone. Rhythm, pitch and PA processing customized for original arena host.
+Crowd CC0: Bansemer, Large crowd applause.wav (no music), https://freesound.org/people/Bansemer/sounds/160493/
+
+Final-duel.wav: Redline Impact / Bass Pressure — original 176 BPM industrial breakbeat combat cue with audible 45–150 Hz kick/bass weight, 16 bars (21.818 s), seamless stereo loop, original synthesized percussion and machine-riff texture, rendered by scripts/render-final-duel.mjs. No source music, vocal, sample or borrowed riff.
+Deep Explosion, Kodack, CC0: https://freesound.org/people/Kodack/sounds/258195/
+Huge Explosion, florianreichelt, CC0: https://freesound.org/people/florianreichelt/sounds/459973/
+
+Active speech: approved original synthesized stadium host voice #05, Qwen3-TTS Base 1.7B (Apache-2.0), conditioned on our own synthetic reference. 51 approved numbered phrases, 16 named winner recordings and preserved intro = 66 MP3 clips. Seven direct revisions on 2026-12-26 were rendered with the same Voice #05 synthetic reference, checked with offline Whisper small/medium. Real-time PA and CC0 crowd; prior Piper clips are legacy only. Each audio file was checked against its script with offline ASR (see scripts/voice5/speech-check.json).
