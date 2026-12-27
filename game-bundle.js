@@ -4501,6 +4501,35 @@ function paintDirtyYard(root,layout){
   for(const z of [-38,38])for(let x=-width*.44;x<width*.44;x+=14)terrainStrip(root,layout,x,z,6,.10,worn);
   for(const x of [-47,47])for(let z=-depth*.43;z<depth*.43;z+=14)terrainStrip(root,layout,x,z,.10,6,worn);
 }
+// Compatible adaptation of Max's loading-zone hatching, start brackets and turn
+// chevrons. Only two decal meshes, no new obstacles, vehicles or terrain.
+function paintMaxRoadMarkings(root,layout){
+ const batches=[[],[]];let accepted=0;
+ const free=(x,z,w,d)=>Math.abs(x)+w/2<layout.width/2-3&&Math.abs(z)+d/2<layout.depth/2-3&&root.userData.obstacles.every(o=>Math.abs(x-o.x)>(w+o.width)/2+.7||Math.abs(z-o.z)>(d+o.depth)/2+.7)&&TERRAIN_FEATURES.every(f=>Math.abs(x-f.x)>f.rx+w/2+1||Math.abs(z-f.z)>f.rz+d/2+1);
+ function line(x1,z1,x2,z2,w,b){
+  const dx=x2-x1,dz=z2-z1,len=Math.hypot(dx,dz);if(!len)return;
+  const px=-dz/len*w*.5,pz=dx/len*w*.5;
+  const pts=[[x1+px,z1+pz],[x2+px,z2+pz],[x2-px,z2-pz],[x1-px,z1-pz]];
+  for(const k of [0,1,2,0,2,3]){const [x,z]=pts[k];batches[b].push(x,arenaHeight(layout,x,z)+.057,z);}
+ }
+ for(const a of [-1,1]) for(const q of [-1,1]){
+  // Original loading-zone pattern placed in clear areas of the larger arena.
+  for(const [x,z] of [[a*82,q*44],[a*121,q*79]])if(free(x,z,4.2,11.5)){
+   const l=x-1.9,r=x+1.9,t=z-5.5,d=z+5.5;
+   line(l,t,r,t,.15,0);line(r,t,r,d,.15,0);line(r,d,l,d,.15,0);line(l,d,l,t,.15,0);
+   for(let j=0;j<7;j++)line(l,t+j*1.35,r,t+j*1.35+2.6,.15,0);accepted++;
+  }
+  for(const [x,z] of [[a*64,q*90],[a*28,q*96]])if(free(x,z,4.3,5.1)){
+   for(let i=0;i<3;i++){const e=z+q*(i-1)*1.3;line(x-1.6,e+q*.74,x,e,.28,1);line(x,e,x+1.6,e+q*.74,.28,1);}accepted++;
+  }
+ }
+ for(const x of [-9,9])if(free(x,-97,4.4,2.4)){
+   line(x-2,-96.3,x-2,-97.7,.15,1);line(x-2,-97.7,x+2,-97.7,.15,1);line(x+2,-97.7,x+2,-96.3,.15,1);accepted++;
+ }
+ const colors=['#c0a266','#c5c6b8'];
+ for(let k=0;k<2;k++)if(batches[k].length){const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(batches[k],3));geo.computeVertexNormals();geo.computeBoundingSphere();const m=new T.MeshStandardMaterial({color:colors[k],roughness:.98,transparent:true,opacity:.73,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,side:T.DoubleSide});m.userData.owned=true;const mesh=new T.Mesh(geo,m);mesh.name='Max compatible road decals '+k;mesh.userData.groundDetail=true;mesh.userData.noMerge=true;root.add(mesh);}
+ root.userData.maxRoadMarkings={groups:accepted,triangles:batches.reduce((n,a)=>n+a.length/9,0)};
+}
 function autoContainer(root,x,z,paint,w=6.05,d=2.44,h=2.63){
  const body=arenaPropFinish('metal',paint),steel=arenaPropFinish('metal','#5d6260');
  return destructibleCollider(root,x,z,w,d,'container',95,body,g=>{
@@ -4625,6 +4654,7 @@ function buildArena(kind) {
       // A realistic steel light pole / base.
       if(free(x+10,z+6,.9,.9)){box(root,x+10,.24,z+6,.85,.48,.85,palette.concrete);box(root,x+10,4.2,z+6,.18,8.4,.18,palette.steel);box(root,x+10,8.28,z+6,1.28,.19,.59,palette.edge);box(root,x+10,8.14,z+6,1.02,.08,.42,white);obstacle(root,x+10,z+6,.85,.85);}
     }
+    paintMaxRoadMarkings(root,layouts.auto);
     const rival=fleetAnchor(root,3.75,0,-113.8);
     rival.rotation.y=.24;
     root.userData.rivalCar=rival;
