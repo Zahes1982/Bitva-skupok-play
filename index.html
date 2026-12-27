@@ -1,81 +1,440 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#11161a"><link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials"><link rel="apple-touch-icon" href="./icons/icon-180.png"><title>База — Битва скупок</title><style>html,body{margin:0;background:#11161a;color:#f1f3f5;font-family:Segoe UI,system-ui,sans-serif}#startupLoading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:12px;padding:24px;background:#11161a;z-index:9999}#startupLoading[hidden]{display:none!important}#startupLoading strong{font-size:clamp(20px,4vw,36px);letter-spacing:.14em;color:#f7b664}#startupLoading span{font-size:14px;color:#c0c6c8}#startupLoading i{display:block;width:28px;height:28px;border:3px solid #ffffff26;border-top-color:#f7b664;border-radius:50%;margin:12px auto;animation:startupSpin 1s linear infinite}@keyframes startupSpin{to{transform:rotate(360deg)}}</style><link id="gameStyle" rel="stylesheet" href="./style.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="./style.css"></noscript><link rel="modulepreload" href="./game-bundle.js" fetchpriority="high"></head>
-<body><div id="startupLoading" role="status" aria-live="polite"><strong>БИТВА СКУПОК</strong><i aria-hidden="true"></i><span id="startupText">Загрузка базы…</span></div><main id="app">
-<div id="scene" data-car-model="./assets/yastrix-07.glb" data-compact-model="./assets/yastrix-07-compact.glb" role="img" aria-label="Интерактивная трёхмерная сцена"></div>
-<div class="vignette"></div>
-<header><div class="brand"><div class="sigil" aria-hidden="true">◆</div><div><strong>БИТВА СКУПОК</strong><small>ЯСТРИКС</small></div></div><div class="header-right"><div class="wallet"><small title="Демонстрационные баллы · начисление через CRM ещё не подключено">ДЕМО-БАЛЛЫ</small><strong id="points">320</strong></div><button id="sound" type="button" aria-label="Звук включён" aria-pressed="true" title="Включить или выключить звук">♪</button><button id="options" aria-label="Настройки" title="Настройки">⚙</button></div></header>
-<nav id="sections" aria-label="Разделы базы">
-<button data-key="base" class="selected"><span>◇</span>База</button><button data-key="car"><span>▰</span>Автомобиль</button><button data-key="fighter"><span>♟</span>Персонаж</button><button data-key="gear"><span>⊕</span>Арсенал</button><button data-key="arenas"><span>▦</span>Арены</button></nav>
-<section id="info" aria-live="polite"></section>
-<div id="arenaTabs" hidden></div>
-<section id="vehiclePanel" hidden aria-label="Выбор автомобиля на базе">
-  <div class="garage-eyebrow">YASTRIX GARAGE <span id="garageCounter">01 / 15</span></div>
-  <div class="garage-arrows"><button type="button" id="garagePrev" aria-label="Предыдущая машина">&#10094;</button><strong id="garageName"></strong><button type="button" id="garageNext" aria-label="Следующая машина">&#10095;</button></div>
-  <select id="vehicleSelect" class="garage-select-access" aria-label="Выбор автомобиля"></select>
-  <div id="garageStats"></div><small id="vehicleStats" hidden></small><div id="garageAbility"><kbd>E</kbd><div><small>СПЕЦСПОСОБНОСТЬ</small><strong id="garageAbilityName">—</strong><small id="garageAbilityHelp"></small></div></div><small id="garageStatus" role="status"></small>
-  <button id="garageReady" type="button">НА АРЕНУ</button><button id="openLeaderboard" type="button" aria-haspopup="dialog">Рейтинг и результаты <span aria-hidden="true">↗</span></button><a href="./assets/vehicles/credits.txt" target="_blank" rel="noopener">Авторы 3D-моделей</a>
-
-</section>
-<section id="onlinePanel" hidden aria-label="Сетевая комната автобитвы">
-  <strong>СЕТЕВАЯ КОМНАТА · 2–8</strong>
-  <small class="online-disclaimer">Локальный тест · аккаунты и рейтинг CRM пока не подключены.</small>
-  <label class="online-label" for="onlineShopName">Название магазина</label><input id="onlineShopName" type="text" maxlength="64" autocomplete="off" placeholder="Название магазина" value="Комиссионный Дом Океан">
-  <p id="onlineStatus" role="status" data-state="off">Не подключено</p>
-  <div class="online-row"><input id="onlineCode" type="text" maxlength="8" autocomplete="off" spellcheck="false" placeholder="Код комнаты" aria-label="Код комнаты"><button id="onlineJoin" type="button">Войти</button></div>
-  <div class="online-row"><button id="onlineCreate" type="button">Создать комнату</button><button id="onlineLeave" type="button" disabled>Выйти</button></div>
-  <div id="onlineRosterWrap" hidden><div class="online-roster-head"><span>Участники <b id="onlineRosterCount">0/8</b></span><output id="onlineRoomCode" hidden></output></div><ol id="onlineRoster" aria-label="Участники комнаты"></ol></div>
-  <div class="online-fill" aria-label="Состав боя">Свободные места заполняются ботами. На старте всегда 8 машин.</div>
-  <button id="onlineStart" type="button" disabled>НАЧАТЬ БОЙ</button>
-</section>
-<div id="touchMove" aria-label="Сенсорное управление движением" hidden><span aria-hidden="true">✥</span></div>
-<div id="driveHud" hidden><span>Автобитва</span><strong id="driveSpeed">0 км/ч</strong><small id="abilityHud" hidden></small></div>
-<aside id="derbyMinimap" hidden aria-label="Тактическая карта арены"><header class="minimap-head"><strong>АРЕНА</strong><span id="minimapCaption">Тренировка</span></header><canvas id="derbyMinimapCanvas" width="220" height="196" aria-hidden="true"></canvas><div class="minimap-key"><span class="minimap-you">Вы ▲</span><span class="minimap-real">Игрок ●</span><span class="minimap-bot">ИИ ■</span></div></aside>
-<div id="battleHealth" hidden>
-  <div id="matchSummary"></div>
-  <div class="health-line"><label for="playerHealth">Ястрикс 07</label><span id="playerPercent">100%</span><progress id="playerHealth" max="100" value="100"></progress><small id="playerDamage">Исправна</small></div>
-  <div class="health-line enemy"><label for="rivalHealth">Бот</label><span id="rivalPercent">100%</span><progress id="rivalHealth" max="100" value="100"></progress><small id="rivalDamage">Исправна</small></div>
-  <div id="botBar0" class="health-line enemy" hidden><label for="botHealth0">Bot</label><span id="botPercent0">100%</span><progress id="botHealth0" max="100" value="100"></progress><small id="botDamage0"></small></div>
-  <div id="botBar1" class="health-line enemy" hidden><label for="botHealth1">Bot</label><span id="botPercent1">100%</span><progress id="botHealth1" max="100" value="100"></progress><small id="botDamage1"></small></div>
-  <div id="botBar2" class="health-line enemy" hidden><label for="botHealth2">Bot</label><span id="botPercent2">100%</span><progress id="botHealth2" max="100" value="100"></progress><small id="botDamage2"></small></div>
-  <div id="botBar3" class="health-line enemy" hidden><label for="botHealth3">Bot</label><span id="botPercent3">100%</span><progress id="botHealth3" max="100" value="100"></progress><small id="botDamage3"></small></div>
-  <div id="botBar4" class="health-line enemy" hidden><label for="botHealth4">Bot</label><span id="botPercent4">100%</span><progress id="botHealth4" max="100" value="100"></progress><small id="botDamage4"></small></div>
-  <div id="botBar5" class="health-line enemy" hidden><label for="botHealth5">Bot</label><span id="botPercent5">100%</span><progress id="botHealth5" max="100" value="100"></progress><small id="botDamage5"></small></div>
-</div>
-<audio id="chronVoice" preload="none" src="./audio/chron-start.mp3"></audio>
-<audio id="chronDefeat" preload="none" src="./audio/chron-defeat.mp3"></audio>
-<section id="battleEnd" aria-live="polite" hidden>
-  <h2 id="battleResult"></h2><p id="battleRemark"></p><details id="battleDeathLog" open><summary>Кто выбыл → кто уничтожил</summary><ol id="battleDeathList"></ol></details><div class="battle-end-actions"><button id="restartBattle" type="button">Новый бой</button><button id="returnGarage" type="button">В гараж</button></div>
-</section>
-<div id="startSignal" role="status" hidden></div>
-<audio id="arenaAmbient" preload="none" loop src="./audio/arena-ambient.mp3"></audio>
-<audio id="chronGreeting" preload="none" src="./audio/chron-greeting.mp3"></audio>
-<section id="roundPreview" hidden aria-label="Снайперская арена">
-  <small>ОБСЕРВАТОРИЯ</small><strong id="previewLabel">Готов к старту</strong>
-  <div id="previewValue" aria-live="polite">00:30</div>
-  <button id="previewStart" type="button">Начать игру</button>
-  <button id="previewCover" type="button" disabled hidden>Таймер укрытия</button>
-  <button id="previewExit" type="button" hidden>Завершить раунд</button>
-  <small id="arenaAudioStatus" role="status">Звук включится при старте.</small>
-</section>
-<audio id="arcadePulse" preload="none" src="./audio/arcade-pulse.mp3"></audio>
-<div id="arcadeChallenge" hidden><span id="arcadeScore">Цели 0 / 5</span></div>
-<div id="scope" hidden aria-hidden="true"><div class="scope-lens"></div></div>
-<div id="shotFlash" aria-hidden="true"></div>
-<div id="sniperTouch" hidden><button id="scopeToggle" type="button" aria-pressed="false">Прицел</button><button id="fireShot" type="button">Выстрел</button></div>
-<button id="touchBrake" type="button" hidden>Тормоз</button>
-<button id="applyUpdate" type="button" hidden>Обновить Базу</button>
-<footer><span id="hint">Потяни мышью, чтобы повернуть камеру · колёсико меняет масштаб</span><div class="footer-actions"><button id="mapButton" type="button">Карта</button><button id="walk">Прогулка</button><button id="drive" type="button" hidden>За руль</button></div></footer>
-<div id="error" hidden>Не удалось запустить 3D. Открой Базу в браузере с поддержкой WebGL.</div>
-<dialog id="leaderboardDialog" aria-labelledby="leaderboardTitle"><div class="dialog-heading"><div><small class="dialog-kicker">YASTRIX / DERBY</small><h2 id="leaderboardTitle">Рейтинг и результаты</h2></div><button id="closeLeaderboard" class="close" type="button" aria-label="Закрыть рейтинг">×</button></div><section id="garageLeaderboard" aria-label="Лидерборд партнёров"><p class="leaderboard-disclaimer">Тренировочные бои · результаты на этом устройстве. Строки с ИИ — не реальные результаты партнёров.</p>
-<section id="demoAchievements" data-tier="0" aria-label="Личные тренировочные достижения">
-  <div class="achievement-header"><div class="achievement-badge"><span id="demoBadgeIcon" aria-hidden="true">◇</span><strong id="demoBadgeTitle">Новичок</strong></div><span id="demoBadgeCount">0 / 9 рубежей</span></div>
-  <div class="achievement-tracks">
-    <article class="achievement-track" id="demoTrackBattles"><div><span>Бои</span><b id="demoBattlesValue">0 / 1</b></div><progress id="demoBattlesBar" max="1" value="0" aria-label="Завершённые бои"></progress><small id="demoBattlesNext">Ещё 1 до рубежа</small></article>
-    <article class="achievement-track" id="demoTrackWins"><div><span>Победы</span><b id="demoWinsValue">0 / 1</b></div><progress id="demoWinsBar" max="1" value="0" aria-label="Победы"></progress><small id="demoWinsNext">Ещё 1 до рубежа</small></article>
-    <article class="achievement-track" id="demoTrackKills"><div><span>Уничтожено</span><b id="demoKillsValue">0 / 5</b></div><progress id="demoKillsBar" max="5" value="0" aria-label="Уничтожения соперников"></progress><small id="demoKillsNext">Ещё 5 до рубежа</small></article>
-  </div>
-  <p class="achievement-note">Личные достижения в тренировке. Не влияют на бой, баллы и рейтинг CRM.</p>
-</section><table><thead><tr><th scope="col">#</th><th scope="col">Магазин</th><th scope="col" title="Завершённые бои">Бои</th><th scope="col">Победы</th><th scope="col" title="Уничтоженные соперники">Уничтожено</th></tr></thead><tbody></tbody></table><p id="uncreditedTotals" title="Причины выбываний в боях до журнала не сохранены"></p><details id="garageLastMatch"><summary>Журнал последнего завершённого боя</summary><p id="garageLastMatchEmpty">Журнал предыдущих боёв не сохранён.</p><ol id="garageDeathList"></ol></details></section></dialog>
-<dialog id="mapDialog" aria-labelledby="mapTitle"><div class="dialog-heading"><h2 id="mapTitle">Карта</h2><button id="closeMap" class="close" type="button" aria-label="Закрыть карту">×</button></div><p id="mapSize"></p><div id="mapSectors" aria-label="Секторы локации"></div></dialog>
-<dialog id="settings" aria-labelledby="settingsTitle"><div class="dialog-heading"><h2 id="settingsTitle">Настройки</h2><button id="closeSettings" class="close" type="button" aria-label="Закрыть настройки">×</button></div><div class="setting-row"><input id="snowToggle" type="checkbox" checked><label for="snowToggle">Снег и атмосферные частицы</label></div><div class="setting-row"><input id="quality" type="checkbox" checked><label for="quality">Повышенная чёткость</label></div><div class="setting-row"><input id="cameraInvert" type="checkbox"><label for="cameraInvert">Инверсия горизонтальной камеры</label></div><section class="app-settings"><button id="testSound" type="button">Проверить звук</button><p id="audioStatus" role="status">Проверка голоса ведущего.</p></section><details class="developer-settings"><summary>Техническая информация</summary><p id="graphicsMode" role="status">Проверяю графический режим…</p><label class="setting-row"><input id="showDeveloperFps" type="checkbox">Показывать FPS</label><button id="openTerminalDev" type="button">Открыть терминал 200×200 (тест)</button></details><section class="app-settings"><p id="appStatus" role="status">Подготовка автономной версии…</p><button id="checkUpdate" type="button" disabled>Проверить обновления</button></section></dialog>
-</main><script>(()=>{const el=document.getElementById("startupLoading"),msg=document.getElementById("startupText"),css=document.getElementById("gameStyle");const began=Date.now();const tick=setInterval(()=>{const canvas=document.querySelector("#scene canvas"),error=document.querySelector("#error");if(css.media==="all"&&((window.__yastrixDebug?.world&&canvas)||error?.hidden===false)){el.hidden=true;clearInterval(tick);}else if(Date.now()-began>12000){msg.textContent="Загружаем файлы игры. На медленном интернете это займёт больше времени.";}},300);addEventListener("error",event=>{if(event.target?.src?.includes("game-bundle.js"))msg.textContent="Не удалось загрузить игру. Обновите страницу.";},true);})();</script><script type="module" src="./game-bundle.js"></script><script type="module" src="./app-install.js"></script></body></html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#11161a" />
+    <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials" />
+    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <title>База — Битва скупок</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #11161a;
+        color: #f1f3f5;
+        font-family:
+          Segoe UI,
+          system-ui,
+          sans-serif;
+      }
+      #startupLoading {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        gap: 12px;
+        padding: 24px;
+        background: #11161a;
+        z-index: 9999;
+      }
+      #startupLoading[hidden] {
+        display: none !important;
+      }
+      #startupLoading strong {
+        font-size: clamp(20px, 4vw, 36px);
+        letter-spacing: 0.14em;
+        color: #f7b664;
+      }
+      #startupLoading span {
+        font-size: 14px;
+        color: #c0c6c8;
+      }
+      #startupLoading i {
+        display: block;
+        width: 28px;
+        height: 28px;
+        border: 3px solid #ffffff26;
+        border-top-color: #f7b664;
+        border-radius: 50%;
+        margin: 12px auto;
+        animation: startupSpin 1s linear infinite;
+      }
+      @keyframes startupSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+    <link id="gameStyle" rel="stylesheet" href="./js/style-7QYCCGZJ.css" media="print" onload="this.media = 'all'" />
+    <noscript><link rel="stylesheet" href="./js/style-7QYCCGZJ.css" /></noscript>
+    <link rel="modulepreload" href="./js/app-DUH7FMXB.js"><link rel="modulepreload" href="./js/chunk-J5DPLS5V.js"><link rel="modulepreload" href="./js/chunk-ZEW7W2TQ.js"><link rel="modulepreload" href="./js/chunk-MXMEXSB2.js"><link rel="modulepreload" href="./js/chunk-HQIHPYBO.js"><link rel="modulepreload" href="./js/chunk-KQIUJHWE.js"><link rel="modulepreload" href="./js/chunk-K6PWB436.js"><link rel="modulepreload" href="./js/chunk-6CTPGGD2.js"><script>(()=>{let id;try{id=JSON.parse(localStorage.getItem('baza-demo'))?.selectedVehicle}catch{}const cars={"strizh":"./assets/vehicles/strizh.glb.gz","iskra":"./assets/vehicles/iskra.glb.gz","vikhr":"./assets/vehicles/vikhr.glb.gz","volk":"./assets/vehicles/volk.glb.gz","grif":"./assets/vehicles/grif.glb.gz","berkut":"./assets/vehicles/berkut.glb.gz","bastion":"./assets/vehicles/bastion.glb.gz","nosorog":"./assets/vehicles/nosorog.glb.gz","monolit":"./assets/vehicles/monolit.glb.gz","phantom":"./assets/vehicles/phantom.glb.gz","mirage":"./assets/vehicles/mirage.glb.gz","lis":"./assets/vehicles/lis.glb.gz","pulsar":"./assets/vehicles/pulsar.glb.gz","moroz":"./assets/vehicles/moroz.glb.gz","sfera":"./assets/vehicles/sfera.glb.gz"},link=document.createElement('link');link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.href=Object.hasOwn(cars,id)?cars[id]:cars.strizh;document.head.append(link)})();</script>
+  </head>
+  <body>
+    <div id="startupLoading" role="status" aria-live="polite">
+      <strong>БИТВА СКУПОК</strong><i aria-hidden="true"></i><span id="startupText">Загрузка базы…</span>
+    </div>
+    <main id="app">
+      <div id="scene" role="img" aria-label="Интерактивная трёхмерная сцена"></div>
+      <div class="vignette"></div>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 52 38" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M0 3h19l7 10 7-10h19L37 15h-6l-5 7-5-7h-6zM9 17h10l7 9 7-9h10L26 37z"
+            /></svg
+          ><strong>Битва скупок</strong>
+        </div>
+        <nav id="sections" aria-label="Разделы базы">
+          <button data-key="base">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 21V8l9-5 9 5v13H3Zm4 0V11h10v10M7 15h10m-10 3h10" /></svg
+            >База
+          </button>
+          <button data-key="car">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 10l2-5h12l2 5m-16 0h16l2 3v5H2v-5l2-3Zm1 8v2m14-2v2M5 14h2m10 0h2" /></svg
+            >Гараж
+          </button>
+          <button data-key="fighter">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0Z" /></svg
+            >Персонаж
+          </button>
+          <button data-key="gear">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM2 12h5m10 0h5M12 2v5m0 10v5m0-10h.01" /></svg
+            >Арсенал
+          </button>
+          <button data-key="arenas">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 4h12v5a6 6 0 0 1-12 0V4Zm0 2H2c0 5 2 6 5 6m11-6h4c0 5-2 6-5 6m-5 3v5m-4 0h8" /></svg
+            >Арены
+          </button>
+          <button data-key="terminal">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7l9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10M8 5l9 4v4" /></svg
+            >Терминал
+          </button>
+        </nav>
+        <div class="header-right">
+          <div class="wallet" title="Демонстрационные баллы">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM9 8h6l-6 8h6" /></svg
+            ><strong id="points">320</strong>
+          </div>
+          <button
+            id="sound"
+            type="button"
+            aria-label="Звук включён"
+            aria-pressed="true"
+            title="Включить или выключить звук"
+          >
+            <svg class="on" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8m3-11q7 7 0 14" /></svg
+            ><svg class="off" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m0-6-6 6" />
+            </svg>
+          </button>
+          <button id="options" aria-label="Настройки" title="Настройки">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M10 2h4l.6 2.5 2.2 1.3 2.5-.7 2 3.5-1.9 1.9v3l1.9 1.9-2 3.5-2.5-.7-2.2 1.3L14 22h-4l-.6-2.5-2.2-1.3-2.5.7-2-3.5 1.9-1.9v-3L2.7 8.6l2-3.5 2.5.7 2.2-1.3zM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <section id="info" aria-live="polite"></section>
+      <div id="arenaTabs" hidden></div>
+      <section id="vehiclePanel" hidden aria-label="Выбор автомобиля на базе">
+        <div class="garage-eyebrow">Гараж <span id="garageCounter">01 / 15</span></div>
+        <div class="garage-arrows">
+          <button type="button" id="garagePrev" aria-label="Предыдущая машина">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <h1 id="garageName"></h1>
+          <button type="button" id="garageNext" aria-label="Следующая машина">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+        <select id="vehicleSelect" class="garage-select-access" aria-label="Выбор автомобиля"></select>
+        <div id="garageStats"></div>
+        <small id="vehicleStats" hidden></small>
+        <div id="garageAbility">
+          <kbd>E</kbd>
+          <div>
+            <small>СПЕЦСПОСОБНОСТЬ</small><strong id="garageAbilityName">—</strong
+            ><small id="garageAbilityHelp"></small>
+          </div>
+        </div>
+        <button type="button" id="garageRetry" hidden>Повторить загрузку</button
+        ><small id="garageStatus" role="status"></small>
+        <button id="garageReady" type="button">
+          На арену <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button
+        ><button id="openLeaderboard" type="button" aria-haspopup="dialog">
+          Рейтинг и результаты <span aria-hidden="true">↗</span></button
+        ><a href="./assets/vehicles/credits.txt" target="_blank" rel="noopener">Авторы 3D-моделей</a>
+      </section>
+      <button type="button" id="openRoom" aria-haspopup="dialog" hidden>Сетевая игра</button>
+      <dialog id="roomDialog" aria-labelledby="roomTitle">
+        <div class="dialog-heading">
+          <h2 id="roomTitle">Сетевая игра</h2>
+          <button class="close" id="closeRoom" aria-label="Закрыть" type="button">×</button>
+        </div>
+        <section id="onlinePanel" aria-label="Сетевая комната автобитвы">
+          <strong>Комната на 2–8 игроков</strong>
+          <small class="online-disclaimer">Для соединения нужен сервер комнат.</small>
+          <label class="online-label" for="onlineShopName">Название магазина</label
+          ><input
+            id="onlineShopName"
+            type="text"
+            maxlength="64"
+            autocomplete="off"
+            placeholder="Название магазина"
+            value="Комиссионный Дом Океан"
+          />
+          <p id="onlineStatus" role="status" data-state="off">Не подключено</p>
+          <div class="online-row">
+            <input
+              id="onlineCode"
+              type="text"
+              maxlength="8"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Код комнаты"
+              aria-label="Код комнаты"
+            /><button id="onlineJoin" type="button">Войти</button>
+          </div>
+          <div class="online-row">
+            <button id="onlineCreate" type="button">Создать комнату</button
+            ><button id="onlineLeave" type="button" disabled>Выйти</button>
+          </div>
+          <div id="onlineRosterWrap" hidden>
+            <div class="online-roster-head">
+              <span>Участники <b id="onlineRosterCount">0/8</b></span
+              ><output id="onlineRoomCode" hidden></output>
+            </div>
+            <ol id="onlineRoster" aria-label="Участники комнаты"></ol>
+          </div>
+          <div class="online-fill" aria-label="Состав боя">
+            Свободные места заполняются ботами. На старте всегда 8 машин.
+          </div>
+          <button id="onlineStart" type="button" disabled>НАЧАТЬ БОЙ</button>
+        </section>
+      </dialog>
+      <div id="touchMove" aria-label="Сенсорное управление движением" hidden><span aria-hidden="true">✥</span></div>
+      <div id="driveHud" hidden>
+        <span>Автобитва</span><strong id="driveSpeed">0 км/ч</strong
+        ><button id="abilityHud" type="button" aria-keyshortcuts="E" hidden></button>
+      </div>
+      <aside id="derbyMinimap" hidden aria-label="Тактическая карта арены">
+        <header class="minimap-head"><strong>АРЕНА</strong><span id="minimapCaption">Тренировка</span></header>
+        <canvas id="derbyMinimapCanvas" width="220" height="196" aria-hidden="true"></canvas>
+        <div class="minimap-key">
+          <span class="minimap-you">Вы ▲</span><span class="minimap-real">Игрок ●</span
+          ><span class="minimap-bot">ИИ ■</span>
+        </div>
+      </aside>
+      <div id="battleHealth" hidden>
+        <div id="matchSummary"></div>
+        <div class="health-line">
+          <label for="playerHealth">Ястрикс 07</label><span id="playerPercent">100%</span
+          ><progress id="playerHealth" max="100" value="100"></progress><small id="playerDamage">Исправна</small>
+        </div>
+        <div class="health-line enemy">
+          <label for="rivalHealth">Бот</label><span id="rivalPercent">100%</span
+          ><progress id="rivalHealth" max="100" value="100"></progress><small id="rivalDamage">Исправна</small>
+        </div>
+        <div id="botBar0" class="health-line enemy" hidden>
+          <label for="botHealth0">Bot</label><span id="botPercent0">100%</span
+          ><progress id="botHealth0" max="100" value="100"></progress><small id="botDamage0"></small>
+        </div>
+        <div id="botBar1" class="health-line enemy" hidden>
+          <label for="botHealth1">Bot</label><span id="botPercent1">100%</span
+          ><progress id="botHealth1" max="100" value="100"></progress><small id="botDamage1"></small>
+        </div>
+        <div id="botBar2" class="health-line enemy" hidden>
+          <label for="botHealth2">Bot</label><span id="botPercent2">100%</span
+          ><progress id="botHealth2" max="100" value="100"></progress><small id="botDamage2"></small>
+        </div>
+        <div id="botBar3" class="health-line enemy" hidden>
+          <label for="botHealth3">Bot</label><span id="botPercent3">100%</span
+          ><progress id="botHealth3" max="100" value="100"></progress><small id="botDamage3"></small>
+        </div>
+        <div id="botBar4" class="health-line enemy" hidden>
+          <label for="botHealth4">Bot</label><span id="botPercent4">100%</span
+          ><progress id="botHealth4" max="100" value="100"></progress><small id="botDamage4"></small>
+        </div>
+        <div id="botBar5" class="health-line enemy" hidden>
+          <label for="botHealth5">Bot</label><span id="botPercent5">100%</span
+          ><progress id="botHealth5" max="100" value="100"></progress><small id="botDamage5"></small>
+        </div>
+      </div>
+      <audio id="chronVoice" preload="none" src="./audio/chron-start.mp3"></audio>
+      <audio id="chronDefeat" preload="none" src="./audio/chron-defeat.mp3"></audio>
+      <section id="battleEnd" aria-live="polite" hidden>
+        <h2 id="battleResult"></h2>
+        <p id="battleRemark"></p>
+        <details id="battleDeathLog" open>
+          <summary>Кто выбыл → кто уничтожил</summary>
+          <ol id="battleDeathList"></ol>
+        </details>
+        <div class="battle-end-actions">
+          <button id="restartBattle" type="button">Новый бой</button
+          ><button id="returnGarage" type="button">В гараж</button>
+        </div>
+      </section>
+      <div id="startSignal" role="status" hidden></div>
+      <audio id="arenaAmbient" preload="none" loop src="./audio/arena-ambient.mp3"></audio>
+      <audio id="chronGreeting" preload="none" src="./audio/chron-greeting.mp3"></audio>
+      <section id="roundPreview" hidden aria-label="Снайперская арена">
+        <small>ОБСЕРВАТОРИЯ</small><strong id="previewLabel">Готов к старту</strong>
+        <div id="previewValue" aria-live="polite">00:30</div>
+        <button id="previewStart" type="button">Начать игру</button>
+        <button id="previewCover" type="button" disabled hidden>Таймер укрытия</button>
+        <button id="previewExit" type="button" hidden>Завершить раунд</button>
+        <small id="arenaAudioStatus" role="status">Звук включится при старте.</small>
+      </section>
+      <audio id="arcadePulse" preload="none" src="./audio/arcade-pulse.mp3"></audio>
+      <div id="arcadeChallenge" hidden><span id="arcadeScore">Цели 0 / 5</span></div>
+      <div id="scope" hidden aria-hidden="true"><div class="scope-lens"></div></div>
+      <div id="shotFlash" aria-hidden="true"></div>
+      <div id="sniperTouch" hidden>
+        <button id="scopeToggle" type="button" aria-pressed="false">Прицел</button
+        ><button id="fireShot" type="button">Выстрел</button>
+      </div>
+      <button id="touchBrake" type="button" hidden>Тормоз</button>
+      <button id="applyUpdate" type="button" hidden>Обновить Базу</button>
+      <footer>
+        <span id="hint">Потяни мышью, чтобы повернуть камеру · колёсико меняет масштаб</span>
+        <div class="footer-actions">
+          <button id="mapButton" type="button">Карта</button><button id="walk">Прогулка</button
+          ><button id="drive" type="button" hidden>За руль</button>
+        </div>
+      </footer>
+      <div id="levelStatus" hidden role="status"></div>
+      <button id="fleetRetry" type="button" hidden>Машины не загрузились · Повторить</button>
+      <div id="error" hidden>Не удалось запустить 3D. Открой Базу в браузере с поддержкой WebGL.</div>
+      <dialog id="leaderboardDialog" aria-labelledby="leaderboardTitle">
+        <div class="dialog-heading">
+          <div>
+            <small class="dialog-kicker">YASTRIX / DERBY</small>
+            <h2 id="leaderboardTitle">Рейтинг и результаты</h2>
+          </div>
+          <button id="closeLeaderboard" class="close" type="button" aria-label="Закрыть рейтинг">×</button>
+        </div>
+        <section id="garageLeaderboard" aria-label="Лидерборд партнёров">
+          <p class="leaderboard-disclaimer">
+            Тренировочные бои · результаты на этом устройстве. Строки с ИИ — не реальные результаты партнёров.
+          </p>
+          <section id="demoAchievements" data-tier="0" aria-label="Личные тренировочные достижения">
+            <div class="achievement-header">
+              <div class="achievement-badge">
+                <span id="demoBadgeIcon" aria-hidden="true">◇</span><strong id="demoBadgeTitle">Новичок</strong>
+              </div>
+              <span id="demoBadgeCount">0 / 9 рубежей</span>
+            </div>
+            <div class="achievement-tracks">
+              <article class="achievement-track" id="demoTrackBattles">
+                <div><span>Бои</span><b id="demoBattlesValue">0 / 1</b></div>
+                <progress id="demoBattlesBar" max="1" value="0" aria-label="Завершённые бои"></progress
+                ><small id="demoBattlesNext">Ещё 1 до рубежа</small>
+              </article>
+              <article class="achievement-track" id="demoTrackWins">
+                <div><span>Победы</span><b id="demoWinsValue">0 / 1</b></div>
+                <progress id="demoWinsBar" max="1" value="0" aria-label="Победы"></progress
+                ><small id="demoWinsNext">Ещё 1 до рубежа</small>
+              </article>
+              <article class="achievement-track" id="demoTrackKills">
+                <div><span>Уничтожено</span><b id="demoKillsValue">0 / 5</b></div>
+                <progress id="demoKillsBar" max="5" value="0" aria-label="Уничтожения соперников"></progress
+                ><small id="demoKillsNext">Ещё 5 до рубежа</small>
+              </article>
+            </div>
+            <p class="achievement-note">Достижения в тренировке сохраняются на этом устройстве.</p>
+          </section>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Магазин</th>
+                <th scope="col" title="Завершённые бои">Бои</th>
+                <th scope="col">Победы</th>
+                <th scope="col" title="Уничтоженные соперники">Уничтожено</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p id="uncreditedTotals" title="Причины выбываний в боях до журнала не сохранены"></p>
+          <details id="garageLastMatch">
+            <summary>Журнал последнего завершённого боя</summary>
+            <p id="garageLastMatchEmpty">Журнал предыдущих боёв не сохранён.</p>
+            <ol id="garageDeathList"></ol>
+          </details>
+        </section>
+      </dialog>
+      <dialog id="mapDialog" aria-labelledby="mapTitle">
+        <div class="dialog-heading">
+          <h2 id="mapTitle">Карта</h2>
+          <button id="closeMap" class="close" type="button" aria-label="Закрыть карту">×</button>
+        </div>
+        <p id="mapSize"></p>
+        <div id="mapSectors" aria-label="Секторы локации"></div>
+      </dialog>
+      <dialog id="settings" aria-labelledby="settingsTitle">
+        <div class="dialog-heading">
+          <h2 id="settingsTitle">Настройки</h2>
+          <button id="closeSettings" class="close" type="button" aria-label="Закрыть настройки">×</button>
+        </div>
+        <div class="setting-row">
+          <input id="snowToggle" type="checkbox" checked /><label for="snowToggle"
+            >Снег и атмосферные частицы</label
+          >
+        </div>
+        <div class="setting-row">
+          <input id="quality" type="checkbox" checked /><label for="quality">Повышенная чёткость</label>
+        </div>
+        <div class="setting-row">
+          <input id="cameraInvert" type="checkbox" /><label for="cameraInvert"
+            >Инверсия горизонтальной камеры</label
+          >
+        </div>
+        <section class="app-settings">
+          <button id="testSound" type="button">Проверить звук</button>
+          <p id="audioStatus" role="status">Проверка голоса ведущего.</p>
+        </section>
+        <details class="developer-settings">
+          <summary>Техническая информация</summary>
+          <p id="graphicsMode" role="status">Проверяю графический режим…</p>
+          <label class="setting-row"><input id="showDeveloperFps" type="checkbox" />Показывать FPS</label
+          ><button id="openTerminalDev" type="button">Открыть терминал 200×200 (тест)</button>
+        </details>
+        <section class="app-settings">
+          <p id="appStatus" role="status">Проверяем файлы игры…</p>
+          <button id="saveOffline" type="button" hidden>Сохранить для игры без сети · 97 МБ</button
+          ><button id="checkUpdate" type="button" disabled>Проверить обновления</button>
+        </section>
+      </dialog>
+    </main>
+    <script>
+      (() => {
+        const el = document.getElementById('startupLoading'),
+          msg = document.getElementById('startupText'),
+          css = document.getElementById('gameStyle');
+        const began = Date.now();
+        const tick = setInterval(() => {
+          const canvas = document.querySelector('#scene canvas'),
+            error = document.querySelector('#error');
+          if (css.media === 'all' && ((window.__yastrixDebug?.world && canvas) || error?.hidden === false)) {
+            el.hidden = true;
+            clearInterval(tick);
+          } else if (Date.now() - began > 12000) {
+            msg.textContent = 'Загружаем файлы игры. На медленном интернете это займёт больше времени.';
+          }
+        }, 300);
+        addEventListener(
+          'error',
+          (event) => {
+            if (event.target?.src?.includes('/js/'))
+              msg.textContent = 'Не удалось загрузить игру. Обновите страницу.';
+          },
+          true
+        );
+      })();
+    </script>
+    <script type="module" src="./js/app-DUH7FMXB.js"></script>
+    <script type="module" src="./js/install-2MFFB2CX.js"></script>
+  </body>
+</html>
