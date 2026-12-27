@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#11161a" />
     <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
     <link rel="apple-touch-icon" href="./icons/icon-180.png" />
     <title>База — Битва скупок</title>
     <style>
@@ -57,9 +58,9 @@
         }
       }
     </style>
-    <link id="gameStyle" rel="stylesheet" href="./js/style-7QYCCGZJ.css" media="print" onload="this.media = 'all'" />
-    <noscript><link rel="stylesheet" href="./js/style-7QYCCGZJ.css" /></noscript>
-    <link rel="modulepreload" href="./js/app-DUH7FMXB.js"><link rel="modulepreload" href="./js/chunk-J5DPLS5V.js"><link rel="modulepreload" href="./js/chunk-ZEW7W2TQ.js"><link rel="modulepreload" href="./js/chunk-MXMEXSB2.js"><link rel="modulepreload" href="./js/chunk-HQIHPYBO.js"><link rel="modulepreload" href="./js/chunk-KQIUJHWE.js"><link rel="modulepreload" href="./js/chunk-K6PWB436.js"><link rel="modulepreload" href="./js/chunk-6CTPGGD2.js"><script>(()=>{let id;try{id=JSON.parse(localStorage.getItem('baza-demo'))?.selectedVehicle}catch{}const cars={"strizh":"./assets/vehicles/strizh.glb.gz","iskra":"./assets/vehicles/iskra.glb.gz","vikhr":"./assets/vehicles/vikhr.glb.gz","volk":"./assets/vehicles/volk.glb.gz","grif":"./assets/vehicles/grif.glb.gz","berkut":"./assets/vehicles/berkut.glb.gz","bastion":"./assets/vehicles/bastion.glb.gz","nosorog":"./assets/vehicles/nosorog.glb.gz","monolit":"./assets/vehicles/monolit.glb.gz","phantom":"./assets/vehicles/phantom.glb.gz","mirage":"./assets/vehicles/mirage.glb.gz","lis":"./assets/vehicles/lis.glb.gz","pulsar":"./assets/vehicles/pulsar.glb.gz","moroz":"./assets/vehicles/moroz.glb.gz","sfera":"./assets/vehicles/sfera.glb.gz"},link=document.createElement('link');link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.href=Object.hasOwn(cars,id)?cars[id]:cars.strizh;document.head.append(link)})();</script>
+    <link id="gameStyle" rel="stylesheet" href="./js/style-IFWMH536.css" media="print" onload="this.media = 'all'" />
+    <noscript><link rel="stylesheet" href="./js/style-IFWMH536.css" /></noscript>
+    <link rel="modulepreload" href="./js/app-65HAIGCJ.js"><link rel="modulepreload" href="./js/chunk-U3A7VGZQ.js"><link rel="modulepreload" href="./js/chunk-XDZMJLO5.js"><link rel="modulepreload" href="./js/chunk-LCITLYQ5.js"><link rel="modulepreload" href="./js/chunk-N3NKJPVH.js"><link rel="modulepreload" href="./js/chunk-YNACEPCK.js"><link rel="modulepreload" href="./js/chunk-B7EMCG6N.js"><link rel="modulepreload" href="./js/chunk-RDXDHIHO.js"><link rel="modulepreload" href="./js/chunk-KQIUJHWE.js"><link rel="modulepreload" href="./js/chunk-TTS7X4Z3.js"><link rel="modulepreload" href="./js/chunk-MOFPNJ7S.js"><script>(()=>{let id;try{id=JSON.parse(localStorage.getItem('baza-demo'))?.selectedVehicle}catch{}const cars={"strizh":"./assets/vehicles/strizh.glb.gz","iskra":"./assets/vehicles/iskra.glb.gz","vikhr":"./assets/vehicles/vikhr.glb.gz","volk":"./assets/vehicles/volk.glb.gz","grif":"./assets/vehicles/grif.glb.gz","berkut":"./assets/vehicles/berkut.glb.gz","bastion":"./assets/vehicles/bastion.glb.gz","nosorog":"./assets/vehicles/nosorog.glb.gz","monolit":"./assets/vehicles/monolit.glb.gz","phantom":"./assets/vehicles/phantom.glb.gz","mirage":"./assets/vehicles/mirage.glb.gz","lis":"./assets/vehicles/lis.glb.gz","pulsar":"./assets/vehicles/pulsar.glb.gz","moroz":"./assets/vehicles/moroz.glb.gz","sfera":"./assets/vehicles/sfera.glb.gz"},link=document.createElement('link');link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.href=Object.hasOwn(cars,id)?cars[id]:cars.strizh;document.head.append(link)})();</script>
   </head>
   <body>
     <div id="startupLoading" role="status" aria-live="polite">
@@ -138,6 +139,49 @@
       </header>
       <section id="info" aria-live="polite"></section>
       <div id="arenaTabs" hidden></div>
+      <section id="pilotPanel" aria-label="Экипировка пилота" hidden>
+        <div class="pilotTitle">
+          <div class="garage-eyebrow">Пилот <span>07</span></div>
+          <h1>САПСАН</h1>
+        </div>
+        <div id="pilotTurn" role="group" aria-label="Поворот персонажа">
+          <button type="button" id="pilotLeft" aria-label="Повернуть влево">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <button
+            type="button"
+            id="pilotReset"
+            aria-label="Вернуть исходный ракурс"
+            title="Вернуть исходный ракурс"
+          >
+            360°
+          </button>
+          <button type="button" id="pilotRight" aria-label="Повернуть вправо">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+        <div class="pilotPalette">
+          <div>Цвет экипировки <span id="pilotColor" aria-live="polite"></span></div>
+          <div id="pilotColors" role="group" aria-label="Цвет экипировки"></div>
+        </div>
+        <div class="pilotActions">
+          <button id="pilotSalute" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="m3 13 4-2 2-1 6-7a1.5 1.5 0 0 1 2.4 1.8L14 10l5.8-4.1A1.5 1.5 0 0 1 22 8l-5.8 5-2.7 5L8 21m-3-7 4 5m-8-4 5 7"
+              />
+            </svg>
+            Приветствие
+          </button>
+          <button id="pilotZoom" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" />
+              <circle cx="12" cy="12" r="4" />
+            </svg>
+            <span>Портрет</span>
+          </button>
+        </div>
+      </section>
       <section id="vehiclePanel" hidden aria-label="Выбор автомобиля на базе">
         <div class="garage-eyebrow">Гараж <span id="garageCounter">01 / 15</span></div>
         <div class="garage-arrows">
@@ -434,7 +478,7 @@
         );
       })();
     </script>
-    <script type="module" src="./js/app-DUH7FMXB.js"></script>
+    <script type="module" src="./js/app-65HAIGCJ.js"></script>
     <script type="module" src="./js/install-2MFFB2CX.js"></script>
   </body>
 </html>
