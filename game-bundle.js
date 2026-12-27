@@ -4385,7 +4385,7 @@ function buildBase() {
   light(root,'#ffd3a0',22,2.3,4.5,4.4,16);
   stage(root,-5.75,-2.8,2.7,3.2);
   contactShadow(root,-5.75,.229,-2.83,1.9,1.95,.72);
-  fighter(root,-5.75,.23,-2.83);
+  const fighterAnchor=new T.Group();fighterAnchor.name='FighterPodium';fighterAnchor.position.set(-5.75,.23,-2.83);fighterAnchor.userData.noMerge=true;root.add(fighterAnchor);
   sign(root,-5.75,3.44,-3.18,'ПЕРСОНАЖ','СТОЙКА БОЙЦА','#f7b664',.65);
   light(root,'#ffb775',18,-5.6,3.9,-1.2,12);
   stage(root,7.3,-4.0,4.62,2.65);
@@ -4402,7 +4402,7 @@ function buildBase() {
   barrier(root,7.8,0,5.9,2.05);
   car.userData.noMerge=true;
   dressHangar(root);
-  return {root,car,turntable};
+  return {root,car,turntable,fighterAnchor};
 }
 function snowField(width=57,depth=55,count=270) {
   const geometry=new T.BufferGeometry();
@@ -10739,6 +10739,47 @@ shadowLight.visible=false;
 scene.add(shadowLight,shadowLight.target);
 
 const base=buildBase();
+// Separate only the character preview from the unchanged automotive world.
+const previewRoster=[
+ ['granit','Гранит','Brace','Контрудар'],['vector','Вектор','Slide','Скольжение'],['sirena','Сирена','Impulse','Импульс'],
+ ['pepel','Пепел','Double','Двойник'],['noks','Нокс','Eclipse','Затмение'],['tayfun','Тайфун','Whirlwind','Вихрь'],
+ ['echo','Эхо','Afterimage','Отголосок'],['genius','Жидкий','SummonDuck','Великий призыв'],['metronome','Метроном','TimeSurge','Разгон времени'],
+ ['founder','Фаундер'],['rubezh','Рубеж'],['aurora','Аврора'],['chesalda','Чесалда'],['constellation','Созвездие'],['ekaterina','Богиня Екатерина']
+];
+const previewPanel=document.createElement('section');previewPanel.id='fighterPreviewPanel';previewPanel.hidden=true;
+previewPanel.style.cssText='position:absolute;left:20px;bottom:110px;width:min(290px,calc(100% - 40px));z-index:5;padding:12px;background:#15191fe8;border:1px solid #aa824a;border-radius:8px;color:#f5e1bc;display:grid;gap:8px;font:inherit;';
+previewPanel.innerHTML='<strong>3D-ПЕРСОНАЖИ · ТЕСТ</strong><small>Предпросмотр модели на подиуме. Не боевой выбор.</small><label for="fighterPreviewSelect">Боец (9 из 15 моделей)</label><select id="fighterPreviewSelect"></select><small id="fighterPreviewStatus" role="status">Выбери персонажа</small><button id="fighterPreviewAbility" type="button" disabled>Анимация</button>';
+document.getElementById('app').appendChild(previewPanel);
+const previewSelect=previewPanel.querySelector('select'),previewStatus=previewPanel.querySelector('[role=status]'),previewAbility=previewPanel.querySelector('button');
+previewPanel.style.display='none';previewSelect.style.cssText='background:#252a32;color:#fff;padding:6px;border:1px solid #b68b53;';previewAbility.style.cssText='background:#303137;color:#ffdfaa;padding:8px;border:1px solid #aa824a;border-radius:5px;';
+for(let i=0;i<previewRoster.length;i++){const [id,name,clip]=previewRoster[i];const option=new Option((i+1).toString().padStart(2,'0')+' · '+name+(clip?'':' (в разработке)'),id);option.disabled=!clip;previewSelect.add(option);}
+previewSelect.value='genius';let previewGeneration=0,previewModel=null,previewMixer=null,previewIdle=null,previewClip=null,previewId='',previewState='empty',previewPending=null;
+const previewLoader=new GltfLoaderModule.GLTFLoader();
+function disposePreview(node){if(!node)return;node.traverse(o=>{if(o.isMesh){o.geometry?.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m)continue;for(const value of Object.values(m))if(value?.isTexture)value.dispose();m.dispose();}o.skeleton?.dispose?.();}});}
+function clearPreview(){if(previewMixer){previewMixer.stopAllAction();if(previewModel)previewMixer.uncacheRoot(previewModel);}if(previewModel){previewModel.removeFromParent();disposePreview(previewModel);}previewModel=null;previewMixer=null;previewIdle=null;previewClip=null;}
+async function loadFighterPreview(id){
+ const candidate=previewRoster.find(r=>r[0]===id&&r[2]);if(!candidate)return;
+ if(previewId===id&&['loading','ready'].includes(previewState))return previewPending;
+ const token=++previewGeneration;clearPreview();previewId=id;previewState='loading';previewSelect.value=id;previewAbility.disabled=true;previewStatus.textContent='Загрузка: '+candidate[1]+'…';
+ previewPending=(async()=>{try{
+  const loaded=await previewLoader.loadAsync('./assets/fighters/'+candidate[0]+'.glb');
+  if(token!==previewGeneration){disposePreview(loaded.scene);return;}
+  const model=loaded.scene;model.updateMatrixWorld(true);const bounds=new T.Box3().setFromObject(model,true),size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3());
+  if(!Number.isFinite(size.y)||size.y<.2)throw new Error('Invalid character dimensions');
+  const scale=1.84/size.y;model.scale.multiplyScalar(scale);model.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
+  let skeletonMesh=0;model.traverse(o=>{if(o.isMesh){o.castShadow=useShadows;o.receiveShadow=useShadows;o.userData.noMerge=true;}if(o.isSkinnedMesh)skeletonMesh++;});
+  if(!skeletonMesh)throw new Error('Character lacks skinned geometry');
+  previewModel=model;base.fighterAnchor.add(model);previewMixer=new T.AnimationMixer(model);
+  const idle=T.AnimationClip.findByName(loaded.animations,'Idle'),clip=T.AnimationClip.findByName(loaded.animations,candidate[2]);
+  if(idle){previewIdle=previewMixer.clipAction(idle);previewIdle.play();}
+  if(clip){previewClip=previewMixer.clipAction(clip);previewMixer.addEventListener('finished',()=>{previewClip.stop();previewIdle?.reset().play();});}
+  previewState='ready';previewStatus.textContent=candidate[1]+' · объёмная тестовая модель';previewAbility.textContent=candidate[3];previewAbility.disabled=!previewClip;
+ }catch(error){if(token!==previewGeneration)return;clearPreview();previewState='error';previewStatus.textContent='Модель не загрузилась. Выбери её повторно.';console.warn('fighter preview',error);}})();
+ return previewPending;
+}
+previewSelect.addEventListener('change',()=>loadFighterPreview(previewSelect.value));
+previewAbility.addEventListener('click',()=>{if(!previewMixer||!previewClip)return;previewMixer.stopAllAction();previewClip.setLoop(T.LoopOnce,1);previewClip.clampWhenFinished=true;previewClip.reset().play();});
+
 // An unfinished or outdated vehicle must never enter a rendered frame.
 base.car.visible=false;
 if(base.turntable?.userData.carShadow)base.turntable.userData.carShadow.visible=false;
@@ -10752,7 +10793,7 @@ const scenes={base:base.root};
 const locations={
   base:{position:[7.3,2.95,9.9],target:[1.1,2.52,.1]},
   car:{position:[6.05,2.14,6.96],target:[1.46,1.58,2.14]},
-  fighter:{position:[-.8,2.8,3.05],target:[-5.0,1.38,-2.8]},
+  fighter:{position:[-3.05,2.28,.25],target:[-5.73,1.20,-2.83]},
   gear:{position:[3.0,3.0,1.8],target:[7.14,1.48,-4.29]},
   arenas:{position:[0,3.2,3.6],target:[0,2.73,-12.1]},
   auto:{position:[5.9,3.35,-100.9],target:[.8,1.52,-111.0]},
@@ -10763,7 +10804,7 @@ const locations={
 const entries={
   base:{title:'База',body:'Ангар, ремонтный парк, склад и службы Базы. Открой карту, чтобы выбрать сектор.'},
   car:{title:'Мастерская',body:'Бронированная машина для боя на закрытой площадке. Осмотри кузов, колёса и защиту.',tag:'Автомобиль магазина',action:['Сменить окраску','paint']},
-  fighter:{title:'Персонаж',body:'Один боец на магазин. В этом зале будут настраиваться его внешний вид и приёмы.',tag:'Экипировка бойца'},
+  fighter:{title:'Персонаж',body:'Девять объёмных моделей на подиуме; пока тестовый просмотр внешности и анимаций.',tag:'3D-кандидаты'},
   gear:{title:'Арсенал',body:'Игровая винтовка для поединка и клинок для рубки. Потяни мышью, чтобы рассмотреть стойку с разных сторон.',tag:'Снаряжение магазина'},
   arenas:{title:'Арены',body:'Входы в три зоны. Выбери локацию, чтобы осмотреть её в 3D.'},
   auto:{title:'Дерби',body:'Стадион автобитвы. Лобовая броня не теряет здоровье при столкновениях; бока и задняя часть уязвимы.',tag:'Автобитва',action:['Вернуться к входам','arenas']},
@@ -11116,6 +11157,7 @@ function updateUI() {
   termBtn.hidden=driving||world!=='base';
   onlinePanel.hidden=world!=='auto'||driving;
   if(vehiclePanel)vehiclePanel.hidden=world!=='base'||!['base','car'].includes(focus)||driving;
+  const showPreview=world==='base'&&focus==='fighter'&&!driving;previewPanel.hidden=!showPreview;info.hidden=showPreview;previewPanel.style.display=showPreview?'grid':'none';if(showPreview&&previewState==='empty')loadFighterPreview(previewSelect.value);
   if(vehicleSelect)vehicleSelect.disabled=Boolean(online)||driving||world!=='base';
   $('#garageReady').disabled=!fleetEnabled;
   driveButton.disabled=!driving&&(!fleetPairReady||Boolean(online&&(online.role!=='host'||online.phase!=='lobby'||online.roster?.filter(p=>!p.bot&&p.connected!==false).length<2)));
@@ -11825,6 +11867,7 @@ if(renderer){
     get lastDispose(){return lastDisposeInfo},
     freezeScale(scale){adaptiveEnabled=false;adaptiveScale=scale;if(adaptive)adaptive.reset(scale);applyResolution();},
     enableAdaptive(){adaptiveEnabled=true;if(adaptive)adaptive.reset(adaptive.scale);},
+    get fighterPreview(){return {id:previewId,status:previewState,visible:!!previewModel,skinned:previewModel?(()=>{let n=0;previewModel.traverse(o=>{if(o.isSkinnedMesh)n++;});return n;})():0};},
     applyResolution,resize,select
   };
   renderer.outputColorSpace=T.SRGBColorSpace;
@@ -12028,7 +12071,7 @@ if(renderer){
     camera.lookAt(target);updateBattleUI(time);
     if(world==='auto'){tickDerbyCrowd(scenes.auto,camera,time,dt,gameAudio.stadium?.energy||0);if(!driving||outcome){const heading=Math.atan2(target.x-camera.position.x,camera.position.z-target.z);gameAudio.stadium?.update({x:camera.position.x,z:camera.position.z,heading},[],layouts.auto,false);}}
     if(world==='base'){const hangar=base.root.userData;if(hangar.hangarFan)hangar.hangarFan.rotation.z-=dt*.42;if(hangar.hangarDust){hangar.hangarDust.position.x=Math.sin(time*.00017)*.09;hangar.hangarDust.position.y=Math.sin(time*.00028)*.06;}}
-    if(world==='base'&&!walk){base.car.rotation.y=(base.car.rotation.y+dt*.32)%(Math.PI*2);if(base.turntable)base.turntable.rotation.y=base.car.rotation.y;}
+    if(world==='base'&&!walk){if(previewMixer){previewMixer.update(dt);base.fighterAnchor.rotation.y=(base.fighterAnchor.rotation.y+dt*.32)%(Math.PI*2);}base.car.rotation.y=(base.car.rotation.y+dt*.32)%(Math.PI*2);if(base.turntable)base.turntable.rotation.y=base.car.rotation.y;}
     dust.position.x=Math.sin(time*.0003)*.65;
     const flakes=scenes.auto?.children.find(o=>o.isPoints);
     if(flakes) {
