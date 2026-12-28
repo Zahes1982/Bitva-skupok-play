@@ -397,9 +397,10 @@
     {
       "name": "line-20",
       "text": "Купил бы ты такое ведро? Нет? А разбить его — с удовольствием!",
-      "sha256": "4236790fecc3a80deeff1c73fbe7228e80bb035a71d6ee2e19a397862afa20de",
-      "duration": 6.024,
-      "asr_similarity": 1
+      "sha256": "69ac62556a8a97d1d87c99faea276eb309017ed81bbcf570065cc799239bad3c",
+      "duration": 5.855791666666667,
+      "previous_asr_similarity": 1,
+      "approved_processing": "Owner approved exact R1 stress/shortened vowel; speech EQ/compression only"
     },
     {
       "name": "line-21",
@@ -776,7 +777,8 @@
       14,
       15,
       16,
-      18
+      18,
+      20
     ],
     "corrected": [
       5,
@@ -784,11 +786,12 @@
       8,
       10,
       14,
-      18
+      18,
+      20
     ],
     "approved": "2026-12-28",
     "peak_max_dbfs": -1.36,
-    "processing": "Previously approved speech EQ and compression retained; line 18 owner-approved shortened R1 receives the same speech mastering.",
+    "processing": "Previously approved speech EQ and compression retained; lines 18 and 20 owner-approved corrections receive same speech mastering.",
     "excluded": [
       17,
       19
