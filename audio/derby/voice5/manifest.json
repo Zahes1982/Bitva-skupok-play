@@ -271,107 +271,122 @@
     {
       "name": "line-01",
       "text": "Сегодня принимаем только металлолом. Сдавать будете друг друга!",
-      "sha256": "5cf9cb1bd5288b301c7a9263a9ffa3768d61871194503cb52ebf59d6c958bfc1",
-      "duration": 4.848,
-      "asr_similarity": 1
+      "sha256": "826d864642c8cfda002acd748c5f93f92662f05be0cfc479d09f592cf2507a7c",
+      "duration": 4.786,
+      "approved_processing": "Voice 05 accepted source; clarity EQ, light compression and level adjustment; no timing or text changes",
+      "previous_asr_similarity": 1
     },
     {
       "name": "line-02",
       "text": "У кого стальные яйца? Сейчас проверим вместе с кузовом!",
-      "sha256": "8b96c08196f54605e6a8de423c6f38204d71ea8fc658c49ed20df6d342a1f9e2",
-      "duration": 4.776,
-      "asr_similarity": 0.991
+      "sha256": "54220787e2b547838baace7ed448b60e4ea0165b67353a427f87eeb98a823389",
+      "duration": 4.706,
+      "approved_processing": "Voice 05 accepted source; clarity EQ, light compression and level adjustment; no timing or text changes",
+      "previous_asr_similarity": 0.991
     },
     {
       "name": "line-03",
       "text": "Кто приехал за победой, а кто за актом утилизации?",
-      "sha256": "44e16cc77a90db5f58128fc2f6de7eaf0c308eec131694759d28c1b4a719bc3b",
-      "duration": 3.888,
-      "asr_similarity": 1
+      "sha256": "7e5097ef40462590688f6eea833aa06188bbf16d1a305b2963cdb445f01f7839",
+      "duration": 3.839,
+      "approved_processing": "Voice 05 accepted source; clarity EQ, light compression and level adjustment; no timing or text changes",
+      "previous_asr_similarity": 1
     },
     {
       "name": "line-04",
       "text": "Педаль в пол! Остальное спишем в убытки.",
-      "sha256": "05201eab2fcac113fdc780cca5d4727ec4e82a2f56c817db20de27e4b77e3ec8",
-      "duration": 3.984,
-      "asr_similarity": 1
+      "sha256": "964a29e1feb896e8892996c9e7bfd7b9d9dea1868dc26892654533c9f743dd71",
+      "duration": 3.914,
+      "approved_processing": "Voice 05 accepted source; clarity EQ, light compression and level adjustment; no timing or text changes",
+      "previous_asr_similarity": 1
     },
     {
       "name": "line-05",
       "text": "Все сюда приехали красавцами. Посмотрим, кто таким уедет.",
-      "sha256": "f1c94b87a6932e29863bb3887f32a47f25c77b4b0129db20b6b1ecf41d214e7a",
-      "duration": 5.304,
-      "asr_similarity": 1
+      "sha256": "2b53684ff56a60dcb3e4945b3626361f62241dad5a37fc249014c11f08477ad7",
+      "duration": 5.249,
+      "approved_processing": "Voice 05 accepted source; clarity EQ, light compression and level adjustment; no timing or text changes",
+      "previous_asr_similarity": 1
     },
     {
       "name": "line-06",
       "text": "Осторожность оставьте в магазине. Здесь она стоит победы!",
-      "sha256": "d5072cb48df4d89a090140bbbea6b92f279fa526b88ffa05130b4277cdb1d40b",
-      "duration": 4.32,
-      "asr_similarity": 1
+      "sha256": "db1d36eb076bd62aa34c1d8d6ef383ba3c4acb042bc70d1719c5e9cfa9a0760c",
+      "duration": 4.257,
+      "approved_processing": "Voice 05 accepted source; clarity EQ, light compression and level adjustment; no timing or text changes",
+      "previous_asr_similarity": 1
     },
     {
       "name": "line-07",
       "text": "Кто первый зассыт, тот первый поедет на разборку.",
-      "sha256": "ec87fcb2283779afd7bb8a5bb80cceb675b6428ff6413e6cd867307278c7cbbd",
-      "duration": 4.464,
-      "asr_similarity": 0.989
+      "sha256": "8d486beab4157b1e9db2355579e99121b7baaaf093a29660b154cc9863ad79e6",
+      "duration": 4.412,
+      "approved_processing": "Voice 05 accepted source; clarity EQ, light compression and level adjustment; no timing or text changes",
+      "previous_asr_similarity": 0.989
     },
     {
       "name": "line-08",
       "text": "Скупщики, хватит торговаться! Сегодня цену назначает бампер!",
-      "sha256": "79d59124fa9e514a43993a5a3844a9bbc08fa1c4c9db78bd82440d9df99c82ec",
-      "duration": 5.544,
-      "asr_similarity": 1
+      "sha256": "fc543df94f02017b9d0854c6ead8c597854827062222c50929a02423d32b71e2",
+      "duration": 5.485,
+      "approved_processing": "Voice 05 accepted source; clarity EQ, light compression and level adjustment; no timing or text changes",
+      "previous_asr_similarity": 1
     },
     {
       "name": "line-09",
       "text": "Вы что, блядь, на тест-драйве? Уничтожайте друг друга!",
-      "sha256": "6d99df42c15047986939c812cc2afc6efaef7bac91df63e8133c879ed262c514",
+      "sha256": "739f8369083575f6981e21d21bcbf75c9bd1b765c90b1019a7c9e59a7ebe1ebd",
       "duration": 4.419,
-      "asr_similarity": 1
+      "approved_processing": "Voice 05 accepted source; clarity EQ, light compression and level adjustment; no timing or text changes",
+      "previous_asr_similarity": 1
     },
     {
       "name": "line-10",
       "text": "С таким темпом ты до пенсии собираешься побеждать?",
-      "sha256": "f907e3c5a7578bb067417c06ba5d299d0275e2b8e598e2c8acbf236e9f9d2226",
-      "duration": 3.216,
-      "asr_similarity": 1
+      "sha256": "c714e6cf4d123a8fb7462de1850c021cac81fa7f3f70618bc3558b0d68865dbd",
+      "duration": 3.123,
+      "approved_processing": "Voice 05 accepted source; clarity EQ, light compression and level adjustment; no timing or text changes",
+      "previous_asr_similarity": 1
     },
     {
       "name": "line-11",
       "text": "Хрен ли ты его облизываешь? Он тебя не пожалеет.",
-      "sha256": "b8d633edc6725f4b4f9ce5b23f74997d96c6dbcec63b3e9e88ece6a316424d91",
-      "duration": 3.552,
-      "asr_similarity": 1
+      "sha256": "825b6ced715abbca5d1b01689abd7a1a1a957477dac2ab63a64f9d22b92a806f",
+      "duration": 3.502,
+      "approved_processing": "Voice 05 accepted source; clarity EQ, light compression and level adjustment; no timing or text changes",
+      "previous_asr_similarity": 1
     },
     {
       "name": "line-12",
       "text": "Здесь нет друзей, партнёров и коллег. Здесь есть конкуренты!",
-      "sha256": "2dc2a11651883950b8ac24f7a7be3f999128a86a23e8c0d29206194fa10a5358",
-      "duration": 4.92,
-      "asr_similarity": 1
+      "sha256": "00d6dd7a89f42c38168336cd4e014bcc08cf76aa90d072f99008e5deb394709f",
+      "duration": 4.851,
+      "approved_processing": "Voice 05 accepted source; clarity EQ, light compression and level adjustment; no timing or text changes",
+      "previous_asr_similarity": 1
     },
     {
       "name": "line-13",
       "text": "Борт сложился! Сторговались без единого слова.",
-      "sha256": "eba03c35d0e6e2a0928c03a7ae9a0fb76d73ca3204fbcb404f0b5eeeaa1b9abf",
-      "duration": 3.528,
-      "asr_similarity": 1
+      "sha256": "b95372d61c4814f41c31c3a0937ffa06266f26cbafab97b81f3177df3a564bb0",
+      "duration": 3.473,
+      "approved_processing": "Voice 05 accepted source; clarity EQ, light compression and level adjustment; no timing or text changes",
+      "previous_asr_similarity": 1
     },
     {
       "name": "line-14",
       "text": "После такого удара оценщик сразу вызывает эвакуатор!",
-      "sha256": "eb9487d06feddcb08c037052b4a7dc72d5805dce65fdab22a87e35f7252b5ed3",
-      "duration": 4.464,
-      "asr_similarity": 1
+      "sha256": "cf46d4b57f6011876fb71ef5c1ea2020b2180968dc303071846187473aefecf0",
+      "duration": 4.362,
+      "approved_processing": "Voice 05 accepted source; clarity EQ, light compression and level adjustment; no timing or text changes",
+      "previous_asr_similarity": 1
     },
     {
       "name": "line-15",
       "text": "Удар в зад! Багажник открыли без ключа!",
-      "sha256": "4c8ea58df8331c6763b8cddd23520d50ab184d514a09086ef76567fc5cf45884",
-      "duration": 3.816,
-      "asr_similarity": 1
+      "sha256": "4803ab02538fb6e8729c1a9343581fe0f01671a6dabc3a0743f2f3ff1eaa9c31",
+      "duration": 3.76,
+      "approved_processing": "Voice 05 accepted source; clarity EQ, light compression and level adjustment; no timing or text changes",
+      "previous_asr_similarity": 1
     },
     {
       "name": "line-16",
@@ -764,5 +779,34 @@
     "za_pitch_hz": 267,
     "ya_pitch_hz": 304,
     "ka_pitch_hz": 286
+  },
+  "approved_revision": {
+    "lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "corrected": [
+      5,
+      7,
+      8,
+      10,
+      14
+    ],
+    "approved": "2026-12-28",
+    "peak_max_dbfs": -1.36,
+    "processing": "No new voice or text; speech EQ and compression; 1.85–2.79 dB RMS increase versus approved sources."
   }
 }
