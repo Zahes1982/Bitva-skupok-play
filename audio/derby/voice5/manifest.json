@@ -391,9 +391,10 @@
     {
       "name": "line-16",
       "text": "Разнёс так, что кузов теперь продаётся раздельно!",
-      "sha256": "008ecaa035271356043c5749d4b617739ddb7012954165efa5849f1514d83c95",
-      "duration": 3.744,
-      "asr_similarity": 1
+      "sha256": "201cc26df1eb00d4de8b38b85c4fc46fd9cb131561f1a2b2dbc0f3ffff815a46",
+      "duration": 3.69,
+      "previous_asr_similarity": 1,
+      "approved_processing": "Voice 05 accepted source; clarity EQ, light compression and level adjustment; no timing or text changes"
     },
     {
       "name": "line-17",
@@ -796,7 +797,8 @@
       12,
       13,
       14,
-      15
+      15,
+      16
     ],
     "corrected": [
       5,
