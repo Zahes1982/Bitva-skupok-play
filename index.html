@@ -58,9 +58,9 @@
         }
       }
     </style>
-    <link id="gameStyle" rel="stylesheet" href="./js/style-P2NVO6XB.css" media="print" onload="this.media = 'all'" />
-    <noscript><link rel="stylesheet" href="./js/style-P2NVO6XB.css" /></noscript>
-    <link rel="modulepreload" href="./js/app-KBOL4EKK.js"><link rel="modulepreload" href="./js/chunk-YWHJWWL3.js"><link rel="modulepreload" href="./js/chunk-KQIUJHWE.js"><link rel="modulepreload" href="./js/chunk-7VIKB5DQ.js"><link rel="modulepreload" href="./js/chunk-XMR5GUSX.js"><link rel="modulepreload" href="./js/chunk-YM7Z4ZIL.js"><link rel="modulepreload" href="./js/chunk-WUSBUOSE.js"><link rel="modulepreload" href="./js/chunk-MQ3ESA3J.js"><link rel="modulepreload" href="./js/chunk-XDZMJLO5.js"><link rel="modulepreload" href="./js/chunk-FQ6VTO5E.js"><link rel="modulepreload" href="./js/chunk-XUJXMKCR.js"><link rel="modulepreload" href="./js/chunk-M65H3UZ7.js"><link rel="modulepreload" href="./js/chunk-JOZWBRYU.js"><link rel="modulepreload" href="./js/chunk-WEJ72P7I.js"><script>(()=>{let id;try{id=JSON.parse(localStorage.getItem('baza-demo'))?.selectedVehicle}catch{}const cars={"strizh":"./assets/vehicles/strizh.glb.gz","iskra":"./assets/vehicles/iskra.glb.gz","vikhr":"./assets/vehicles/vikhr.glb.gz","volk":"./assets/vehicles/volk.glb.gz","grif":"./assets/vehicles/grif.glb.gz","berkut":"./assets/vehicles/berkut.glb.gz","bastion":"./assets/vehicles/bastion.glb.gz","nosorog":"./assets/vehicles/nosorog.glb.gz","monolit":"./assets/vehicles/monolit.glb.gz","phantom":"./assets/vehicles/phantom.glb.gz","mirage":"./assets/vehicles/mirage.glb.gz","lis":"./assets/vehicles/lis.glb.gz","pulsar":"./assets/vehicles/pulsar.glb.gz","moroz":"./assets/vehicles/moroz.glb.gz","sfera":"./assets/vehicles/sfera.glb.gz"},link=document.createElement('link');link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.href=Object.hasOwn(cars,id)?cars[id]:cars.strizh;document.head.append(link)})();</script>
+    <link id="gameStyle" rel="stylesheet" href="./js/style-WVGEW2GK.css" media="print" onload="this.media = 'all'" />
+    <noscript><link rel="stylesheet" href="./js/style-WVGEW2GK.css" /></noscript>
+    <link rel="modulepreload" href="./js/app-M5YAII37.js"><link rel="modulepreload" href="./js/chunk-RUUXIRZ2.js"><link rel="modulepreload" href="./js/chunk-7PTWXELO.js"><link rel="modulepreload" href="./js/chunk-GYBQ5TEO.js"><link rel="modulepreload" href="./js/chunk-Q4EAEEFD.js"><link rel="modulepreload" href="./js/chunk-YM7Z4ZIL.js"><link rel="modulepreload" href="./js/chunk-3ZEIRDXE.js"><link rel="modulepreload" href="./js/chunk-M65H3UZ7.js"><link rel="modulepreload" href="./js/chunk-2PSKD7ST.js"><link rel="modulepreload" href="./js/chunk-2UDHEZWY.js"><link rel="modulepreload" href="./js/chunk-TIXN6MZX.js"><link rel="modulepreload" href="./js/chunk-XDZMJLO5.js"><link rel="modulepreload" href="./js/chunk-VOASYDVI.js"><link rel="modulepreload" href="./js/chunk-U3A7VGZQ.js"><link rel="modulepreload" href="./js/chunk-JTFI7BBM.js"><link rel="modulepreload" href="./js/chunk-JS7W6YSX.js"><script>(()=>{let id;try{id=JSON.parse(localStorage.getItem('baza-demo'))?.selectedVehicle}catch{}const cars={"strizh":"./assets/vehicles/strizh.glb.gz","iskra":"./assets/vehicles/iskra.glb.gz","vikhr":"./assets/vehicles/vikhr.glb.gz","volk":"./assets/vehicles/volk.glb.gz","grif":"./assets/vehicles/grif.glb.gz","berkut":"./assets/vehicles/berkut.glb.gz","bastion":"./assets/vehicles/bastion.glb.gz","nosorog":"./assets/vehicles/nosorog.glb.gz","monolit":"./assets/vehicles/monolit.glb.gz","phantom":"./assets/vehicles/phantom.glb.gz","mirage":"./assets/vehicles/mirage.glb.gz","lis":"./assets/vehicles/lis.glb.gz","pulsar":"./assets/vehicles/pulsar.glb.gz","moroz":"./assets/vehicles/moroz.glb.gz","sfera":"./assets/vehicles/sfera.glb.gz"},link=document.createElement('link');link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.href=Object.hasOwn(cars,id)?cars[id]:cars.strizh;document.head.append(link)})();</script>
   </head>
   <body>
     <div id="startupLoading" role="status" aria-live="polite">
@@ -142,7 +142,7 @@
       <section id="pilotPanel" aria-label="Персонажи" hidden>
         <div id="characterModes" role="group" aria-label="Раздел персонажей">
           <button type="button" id="pilotTab" aria-pressed="true">Пилот <span>07</span></button>
-          <button type="button" id="fighterTab" aria-pressed="false">Бойцы <span>9 / 15</span></button>
+          <button type="button" id="fighterTab" aria-pressed="false">Бойцы <span>15 / 15</span></button>
           <button type="button" id="miraTab" aria-pressed="false">Мира</button>
         </div>
         <div class="pilotTitle">
@@ -244,7 +244,7 @@
         </div>
         <section id="onlinePanel" aria-label="Сетевая комната автобитвы">
           <strong>Комната на 2–8 игроков</strong>
-          <small class="online-disclaimer">Для соединения нужен сервер комнат.</small>
+          <small class="online-disclaimer">Назовите друзьям код комнаты. Используйте игровое имя.</small>
           <label class="online-label" for="onlineShopName">Название магазина</label
           ><input
             id="onlineShopName"
@@ -348,7 +348,67 @@
       <div id="startSignal" role="status" hidden></div>
       <audio id="arenaAmbient" preload="none" loop src="./audio/arena-ambient.mp3"></audio>
       <audio id="chronGreeting" preload="none" src="./audio/chron-greeting.mp3"></audio>
-      <section id="roundPreview" hidden aria-label="Снайперская арена">
+      <section id="duelLobby" hidden aria-label="Комната дуэли">
+        <div id="duelPanel">
+          <div class="duel-row">
+            <b class="duel-label">Дуэль &nbsp; / &nbsp; 1 на 1</b>
+            <button type="button" class="duel-quiet" id="duelBack">К арене</button>
+          </div>
+          <h2 id="duelMap"></h2>
+          <div id="duelSetup">
+            <div class="duel-pair">
+              <label>Боец<select id="duelFighter"></select></label>
+              <label>Имя в игре<input id="duelAlias" maxlength="24" autocomplete="off" placeholder="Игрок" /></label>
+            </div>
+            <button type="button" class="duel-primary" id="duelCreate">Создать комнату</button>
+            <div class="duel-row duel-code">
+              <input id="duelPin" aria-label="Код друга" maxlength="5" spellcheck="false" autocapitalize="characters" autocomplete="off" placeholder="Код друга" />
+              <button id="duelJoin" type="button">Войти</button>
+            </div>
+          </div>
+          <div id="duelWait" hidden>
+            <span class="duel-label">Код комнаты</span>
+            <div class="duel-row"><strong id="duelCode"></strong><button id="duelCopy" type="button">Скопировать</button></div>
+            <div id="duelRoster"></div>
+            <button type="button" id="duelReady" class="duel-primary" disabled>Начать игру</button>
+          </div>
+          <p id="duelStatus" role="status"></p>
+          <details id="duelHelp"><summary>Управление и правила</summary><p></p></details>
+        </div>
+        <div id="duelHero"><small>Ваш боец</small><strong></strong><span></span></div>
+      </section>
+      <div id="duelHud" hidden>
+        <div id="duelRibbon">
+          <div class="duel-vital"><span id="duelMe"></span><b id="duelHp"></b><meter id="duelBar" min="0" max="100" aria-label="Здоровье"></meter></div>
+          <div id="duelTime"><small></small><strong></strong></div>
+          <div class="duel-vital foe"><span id="duelFoe"></span><b id="duelEnemyHp"></b><meter id="duelEnemyBar" min="0" max="100" aria-label="Здоровье соперника"></meter></div>
+        </div>
+        <div id="duelNotice" role="status" hidden></div>
+        <div id="duelHunt" hidden><i>▲</i><span></span></div>
+        <div id="duelEffects"><b id="duelCover" hidden></b><b id="duelSlow" hidden></b><b id="duelPenalty" hidden></b></div>
+        <div id="duelReticle" aria-hidden="true"></div>
+        <div id="duelBlink" aria-hidden="true"></div>
+        <div id="duelActions">
+          <button id="duelBlock" type="button">Блок</button>
+          <button id="duelDodge" type="button">Рывок</button>
+          <button id="duelStrike" type="button">Удар</button>
+        </div>
+        <div id="duelStock"><small></small><strong></strong><span></span></div>
+        <button id="duelAbility" type="button"><small></small><strong></strong></button>
+        <button id="duelSupport" type="button" hidden><small></small><strong></strong></button>
+        <div id="duelTools">
+          <span id="duelNet"></span>
+          <button type="button" id="duelOptions" aria-label="Настройки игры">Ⅱ</button>
+          <button type="button" id="duelLeave">Выйти</button>
+        </div>
+        <div id="duelHint"></div>
+      </div>
+      <section id="duelEnd" hidden aria-label="Итог дуэли">
+        <small class="duel-label"></small><h2></h2><p></p>
+        <button type="button" id="duelAgain" class="duel-primary">Реванш</button>
+        <button type="button" id="duelHome">На базу</button>
+      </section>
+      <section id="roundPreview" hidden aria-label="Тренировка">
         <small>ОБСЕРВАТОРИЯ</small><strong id="previewLabel">Готов к старту</strong>
         <div id="previewValue" aria-live="polite">00:30</div>
         <button id="previewStart" type="button">Начать игру</button>
@@ -358,11 +418,11 @@
       </section>
       <audio id="arcadePulse" preload="none" src="./audio/arcade-pulse.mp3"></audio>
       <div id="arcadeChallenge" hidden><span id="arcadeScore">Цели 0 / 5</span></div>
-      <div id="scope" hidden aria-hidden="true"><div class="scope-lens"></div></div>
+      <div id="scope" hidden aria-hidden="true"><div class="scope-lens"><span id="scopeZoom">I</span></div></div>
       <div id="shotFlash" aria-hidden="true"></div>
       <div id="sniperTouch" hidden>
         <button id="scopeToggle" type="button" aria-pressed="false">Прицел</button
-        ><button id="fireShot" type="button">Выстрел</button>
+        ><button id="zoomToggle" type="button" hidden>Зум I</button><button id="fireShot" type="button">Выстрел</button>
       </div>
       <button id="touchBrake" type="button" hidden>Тормоз</button>
       <button id="applyUpdate" type="button" hidden>Обновить Базу</button>
@@ -467,6 +527,9 @@
             >Инверсия горизонтальной камеры</label
           >
         </div>
+        <div class="setting-row"><input id="pitchInvert" type="checkbox" /><label for="pitchInvert">Инверсия по вертикали</label></div>
+        <div class="setting-row"><label for="gameVolume">Громкость</label><input id="gameVolume" type="range" min="0" max="100" step="5" value="100" /><output id="volumeValue" for="gameVolume"></output></div>
+        <p id="duelSettingsNote" hidden>Матч в сети продолжается. Закрой настройки, чтобы вернуть управление.</p>
         <section class="app-settings">
           <button id="testSound" type="button">Проверить звук</button>
           <p id="audioStatus" role="status">Проверка голоса ведущего.</p>
@@ -479,7 +542,7 @@
         </details>
         <section class="app-settings">
           <p id="appStatus" role="status">Проверяем файлы игры…</p>
-          <button id="saveOffline" type="button" hidden>Сохранить для игры без сети · 194 МБ</button
+          <button id="saveOffline" type="button" hidden>Сохранить для игры без сети · 410 МБ</button
           ><button id="checkUpdate" type="button" disabled>Проверить обновления</button>
         </section>
       </dialog>
@@ -510,7 +573,7 @@
         );
       })();
     </script>
-    <script type="module" src="./js/app-KBOL4EKK.js"></script>
+    <script type="module" src="./js/app-M5YAII37.js"></script>
     <script type="module" src="./js/install-2MFFB2CX.js"></script>
   </body>
 </html>

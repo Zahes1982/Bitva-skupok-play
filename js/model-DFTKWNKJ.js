@@ -1,0 +1,1 @@
+import{a}from"./chunk-LU6GBPJ7.js";import"./chunk-VOASYDVI.js";import"./chunk-WCGPPSB2.js";import"./chunk-M65H3UZ7.js";import"./chunk-2PSKD7ST.js";import"./chunk-Q4EAEEFD.js";import"./chunk-YM7Z4ZIL.js";export{a as loadFighter};
