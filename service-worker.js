@@ -1,4 +1,4 @@
-// pages-25ceb684af83f802
+// pages-25ceb684af83f802-updatefix1
 const demoTunnel = /(?:^|\.)(?:lhr\.life|lhr\.rocks|trycloudflare\.com)$/i.test(self.location.hostname);
 if (demoTunnel) {
   self.addEventListener('install', (event) => event.waitUntil(self.skipWaiting()));
