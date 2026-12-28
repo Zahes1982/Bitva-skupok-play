@@ -485,9 +485,13 @@
     {
       "name": "line-31",
       "text": "Почти труп на колёсах, а всё ещё строит из себя хищника!",
-      "sha256": "4a934727a38881bf2e6de103cf793803e50e56904d5d44d8c39850e92c5e2c02",
-      "duration": 5.016,
-      "asr_similarity": 1
+      "sha256": "faf18f8f534a31cf25d7082ba04b946438fd636146c18928aa85ce5c097c9961",
+      "duration": 4.433729166666667,
+      "previous_asr_similarity": 1,
+      "voice": "female02",
+      "gender": "female",
+      "source_reference": "User-approved synthetic Female02 reference, stadium revision R5 approved 2026-12-29",
+      "approved_processing": "Exact owner-approved stereo R5 stadium audio; no additional mastering or truncation"
     },
     {
       "name": "line-32",
@@ -798,7 +802,8 @@
       27,
       28,
       29,
-      30
+      30,
+      31
     ],
     "corrected": [
       5,
@@ -810,11 +815,12 @@
       20,
       22,
       28,
-      30
+      30,
+      31
     ],
-    "approved": "2026-12-28",
+    "approved": "2026-12-29",
     "peak_max_dbfs": -1.36,
-    "processing": "Previously approved speech EQ and compression retained; lines 18 and 20 owner-approved corrections receive same speech mastering.",
+    "processing": "Retain previously approved speech mastering; line 31 exactly the owner-approved Female02 R5 stadium stereo clip, previous male and female contextual cues remain mixed.",
     "excluded": [
       17,
       19
