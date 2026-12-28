@@ -86,12 +86,7 @@
     },
     {
       "id": 18,
-      "text": "Такую скидку не выбивают. Такую скидку выбивают вместе с дверью!",
-      "category": "hit"
-    },
-    {
-      "id": 19,
-      "text": "Вмяли в него ползарплаты за одну секунду!",
+      "text": "Такую скидку выбивают вместе с дверью!",
       "category": "hit"
     },
     {
@@ -393,17 +388,11 @@
     },
     {
       "name": "line-18",
-      "text": "Такую скидку не выбивают. Такую скидку выбивают вместе с дверью!",
-      "sha256": "8191c5bb70538dc344b292194c2e30ff03946b714ea17b35ef5206dd6932b47a",
-      "duration": 5.808,
-      "asr_similarity": 1
-    },
-    {
-      "name": "line-19",
-      "text": "Вмяли в него ползарплаты за одну секунду!",
-      "sha256": "aee7ea67a3c37b63e37c80202a476482369f9b4747befcd3d241aa0f90f68637",
-      "duration": 3.144,
-      "asr_similarity": 1
+      "text": "Такую скидку выбивают вместе с дверью!",
+      "sha256": "12d74b3f09c61e96a8271bb5191c3c21d200d062f3dcec2a8c22a203cafaf989",
+      "duration": 3.2635833333333335,
+      "previous_asr_similarity": 1,
+      "approved_processing": "Owner approved exact shortened R1, EQ/compression only, source duration unchanged"
     },
     {
       "name": "line-20",
@@ -786,21 +775,24 @@
       13,
       14,
       15,
-      16
+      16,
+      18
     ],
     "corrected": [
       5,
       7,
       8,
       10,
-      14
+      14,
+      18
     ],
     "approved": "2026-12-28",
     "peak_max_dbfs": -1.36,
-    "processing": "No new voice or text; speech EQ and compression; 1.85–2.79 dB RMS increase versus approved sources.",
+    "processing": "Previously approved speech EQ and compression retained; line 18 owner-approved shortened R1 receives the same speech mastering.",
     "excluded": [
-      17
+      17,
+      19
     ],
-    "excluded_reason": "Line 17 rejected by owner; removed from selection and release."
+    "excluded_reason": "Lines 17 and 19 rejected by owner; removed from selection and release."
   }
 }
