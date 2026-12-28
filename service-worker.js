@@ -1,4 +1,4 @@
-// pages-0b1a9ef32763790e
+// pages-022a4b78cb5d9d88
 const demoTunnel = /(?:^|\.)(?:lhr\.life|lhr\.rocks|trycloudflare\.com)$/i.test(self.location.hostname);
 if (demoTunnel) {
   self.addEventListener('install', (event) => event.waitUntil(self.skipWaiting()));
