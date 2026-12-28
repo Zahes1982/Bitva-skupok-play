@@ -405,65 +405,74 @@
     {
       "name": "line-21",
       "text": "Это не авария. Это жёсткие условия сделки.",
-      "sha256": "2482da5fab2a913c3819b027a83a858944ed453d36844b754db4972b867003f2",
-      "duration": 3.72,
-      "asr_similarity": 1
+      "sha256": "b84b0bbe9fed633ccb5250cbc20773688ffdd864ba72ee91dd3704631fd8dc05",
+      "duration": 3.666166666666667,
+      "previous_asr_similarity": 1,
+      "approved_processing": "Owner approved exact original source, speech EQ and compression; duration unchanged"
     },
     {
       "name": "line-22",
       "text": "Влетел так, что ремонт дороже самой машины!",
-      "sha256": "b103992a10a9589b61344c6651dd56f4bce7058c406ed23b62794e2693969e08",
-      "duration": 3.312,
-      "asr_similarity": 1
+      "sha256": "49d558726ae2e103afa98bfd29a267a0dfdbe6c11f189e608ff2b61b5c9e9e41",
+      "duration": 3.2419583333333333,
+      "previous_asr_similarity": 1,
+      "approved_processing": "Owner approved exact edited source, speech EQ and compression; duration unchanged"
     },
     {
       "name": "line-23",
       "text": "Страховая сейчас бы просто обанкротилась!",
-      "sha256": "6aa5f34beb7b2f3d08c38f8692c01ebc2b86827773eb858506a12fd1f6d3dde4",
-      "duration": 2.928,
-      "asr_similarity": 1
+      "sha256": "db583ee7f1efc83e05abad8de2bdf770c574792180956865d511efb5aead6516",
+      "duration": 2.88,
+      "previous_asr_similarity": 1,
+      "approved_processing": "Owner approved exact original source, speech EQ and compression; duration unchanged"
     },
     {
       "name": "line-24",
       "text": "Пока ты выбирал траекторию, он оформлял тебя на списание.",
-      "sha256": "23283b34fb422b58e2f85bbb1b4e041a27c15a87403455fcaee39af8e55297e2",
-      "duration": 4.92,
-      "asr_similarity": 1
+      "sha256": "8452d261b607734b3ce2fc6727750d703554e2dca52a4aef117ee485a00dd134",
+      "duration": 4.860291666666667,
+      "previous_asr_similarity": 1,
+      "approved_processing": "Owner approved exact original source, speech EQ and compression; duration unchanged"
     },
     {
       "name": "line-25",
       "text": "Не бей красиво. Бей так, чтобы запомнил!",
-      "sha256": "5200198e77f4ff1e32b5704d8420ec39768d840e00ad45b55461bcedd5bfa4ba",
-      "duration": 3.504,
-      "asr_similarity": 1
+      "sha256": "382a711c23f071de350d95864d74ffa9284518d1b425f79d8fb06c03d5e95f19",
+      "duration": 3.4505416666666666,
+      "previous_asr_similarity": 1,
+      "approved_processing": "Owner approved exact original source, speech EQ and compression; duration unchanged"
     },
     {
       "name": "line-26",
       "text": "У этой машины осталось меньше жизни, чем у гарантийного талона от скупки.",
-      "sha256": "67311b1079796e400c6ddd9303b0772271a04ee7651d09a35ec8ef88ae06bd14",
-      "duration": 5.544,
-      "asr_similarity": 1
+      "sha256": "09ddbddc560243ec9149b3604983da177bb64a0be6a6ee5d38046956da5c16ca",
+      "duration": 5.478791666666667,
+      "previous_asr_similarity": 1,
+      "approved_processing": "Owner approved exact original source, speech EQ and compression; duration unchanged"
     },
     {
       "name": "line-27",
       "text": "Мотор дымит, а самомнение всё ещё работает!",
-      "sha256": "589234febcdddfa2649fc8846abb5edb20ed09bf1bab319839967c3b987e7582",
-      "duration": 3.552,
-      "asr_similarity": 1
+      "sha256": "5a780cd8d45693afe5ca43b0bb441797a3fe5813c44db7e49f890de2f810473b",
+      "duration": 3.4837083333333334,
+      "previous_asr_similarity": 1,
+      "approved_processing": "Owner approved exact original source, speech EQ and compression; duration unchanged"
     },
     {
       "name": "line-28",
       "text": "Послушайте этот двигатель! Он уже молит об увольнении.",
-      "sha256": "4a7a28830c81cea600cf1fc671ef8bdbd3fc6e7e202df8bf132b38be13720305",
-      "duration": 4.2,
-      "asr_similarity": 1
+      "sha256": "a56fe049706f4e43bbddb697b6141084a6149a7b44ccb739f4d5c7914da8c4a4",
+      "duration": 4.139958333333333,
+      "previous_asr_similarity": 1,
+      "approved_processing": "Owner approved exact edited source, speech EQ and compression; duration unchanged"
     },
     {
       "name": "line-29",
       "text": "Этому ведру осталось пережить одну ошибку. И, судя по всему, оно её найдёт!",
-      "sha256": "9b4ac8728cbb890a57a2e4524e5177cd7121a43b476a565d5a4af02be50280cf",
-      "duration": 6.624,
-      "asr_similarity": 1
+      "sha256": "a2009e7ab7b4c1ecdc684dbffc1672ba88f91af7091ec70d7ae1840607301efa",
+      "duration": 6.556791666666666,
+      "previous_asr_similarity": 1,
+      "approved_processing": "Owner approved exact original source, speech EQ and compression; duration unchanged"
     },
     {
       "name": "line-30",
@@ -778,7 +787,16 @@
       15,
       16,
       18,
-      20
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
     ],
     "corrected": [
       5,
@@ -787,7 +805,9 @@
       10,
       14,
       18,
-      20
+      20,
+      22,
+      28
     ],
     "approved": "2026-12-28",
     "peak_max_dbfs": -1.36,
