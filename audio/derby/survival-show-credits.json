@@ -1,0 +1,17 @@
+{
+  "title": "Survival Show",
+  "artist": "Ястрикс",
+  "version": "V9",
+  "duration_seconds": 115.90517,
+  "source": "Original V8 composition developed into an 80-bar extended instrumental, 158 to 174 BPM",
+  "instrument_samples": {
+    "library": "VSCO 2 Community Edition",
+    "author": "Versilian Studios",
+    "license": "CC0",
+    "url": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e"
+  },
+  "ambient": "Original game crowd sound already credited in game assets",
+  "voice": "No embedded announcer lines; game mixes approved voices separately",
+  "sha256": "267eec02586b583213426447012af8622c291abe03dc65f7165c20b9734387e1"
+}

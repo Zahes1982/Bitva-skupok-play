@@ -477,9 +477,10 @@
     {
       "name": "line-30",
       "text": "Кто-то сейчас доездится до оценки по весу.",
-      "sha256": "7730f14d18d5da1cd2b0667ca96976ef640f4185ff8b5ac9ea6cb0c747d90cff",
-      "duration": 3.672,
-      "asr_similarity": 1
+      "sha256": "ddc61fbc96b6f7fb01c3dcbee9308f6a2f90cbc7734338f0e9c636074856eeb8",
+      "duration": 3.4987083333333335,
+      "previous_asr_similarity": 1,
+      "approved_processing": "Owner approved exact R1 stress/shortened final vowel; speech EQ/compression only"
     },
     {
       "name": "line-31",
@@ -796,7 +797,8 @@
       26,
       27,
       28,
-      29
+      29,
+      30
     ],
     "corrected": [
       5,
@@ -807,7 +809,8 @@
       18,
       20,
       22,
-      28
+      28,
+      30
     ],
     "approved": "2026-12-28",
     "peak_max_dbfs": -1.36,
