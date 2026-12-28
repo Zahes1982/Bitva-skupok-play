@@ -85,11 +85,6 @@
       "category": "hit"
     },
     {
-      "id": 17,
-      "text": "Подставил борт? Получи, сука, счёт!",
-      "category": "hit"
-    },
-    {
       "id": 18,
       "text": "Такую скидку не выбивают. Такую скидку выбивают вместе с дверью!",
       "category": "hit"
@@ -395,13 +390,6 @@
       "duration": 3.69,
       "previous_asr_similarity": 1,
       "approved_processing": "Voice 05 accepted source; clarity EQ, light compression and level adjustment; no timing or text changes"
-    },
-    {
-      "name": "line-17",
-      "text": "Подставил борт? Получи, сука, счёт!",
-      "sha256": "9e21305361c78219f0faa198bf7f09353796f712fa56fe330decfa83ce92cdbf",
-      "duration": 2.928,
-      "asr_similarity": 1
     },
     {
       "name": "line-18",
@@ -809,6 +797,10 @@
     ],
     "approved": "2026-12-28",
     "peak_max_dbfs": -1.36,
-    "processing": "No new voice or text; speech EQ and compression; 1.85–2.79 dB RMS increase versus approved sources."
+    "processing": "No new voice or text; speech EQ and compression; 1.85–2.79 dB RMS increase versus approved sources.",
+    "excluded": [
+      17
+    ],
+    "excluded_reason": "Line 17 rejected by owner; removed from selection and release."
   }
 }
