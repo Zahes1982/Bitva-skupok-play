@@ -80,30 +80,39 @@ if (demoTunnel) {
 
   // A settings download and a moving player may request the same large mesh.
   const saving = new Map();
-  async function resource(url, required = false) {
-    const cache = await caches.open(cacheFor(url));
-    const hit = await cache.match(url);
-    if (hit) return hit;
-    if (saving.has(url)) {
-      await saving.get(url);
-      const saved = await cache.match(url);
-      if (saved) return saved;
-    }
-    let response;
-    const task = (async () => {
-      response = await download(url);
-      await cache.put(url, response.clone());
-    })();
-    saving.set(url, task);
+
+  async function resource(url, required = false, event) {
+    let cache;
     try {
-      await task;
+      cache = await caches.open(cacheFor(url));
+      const hit = await cache.match(url);
+      if (hit) return hit;
     } catch (error) {
-      // A lack of disk space must not prevent online play.
-      if (!response || required) throw error;
-    } finally {
-      saving.delete(url);
+      if (required) throw error;
+      return download(url);
     }
-    return response;
+
+    let entry = saving.get(url);
+    if (!entry) {
+      const response = download(url);
+      const stored = response.then((r) => cache.put(url, r.clone()));
+      entry = { response, stored };
+      saving.set(url, entry);
+      const remove = () => {
+        if (saving.get(url) === entry) saving.delete(url);
+      };
+      stored.then(remove, remove);
+    }
+
+    if (required) {
+      await entry.stored;
+      const saved = await cache.match(url);
+      if (!saved) throw Error('Asset not cached: ' + url);
+      return saved;
+    }
+
+    event?.waitUntil(entry.stored.catch(() => {}));
+    return (await entry.response).clone();
   }
 
   async function saveAll(port) {
@@ -133,7 +142,7 @@ if (demoTunnel) {
     if (event.data?.type === 'remember') {
       // Only accept files listed in this release, even from a previous page.
       const url = absolute(event.data.path);
-      if (extras.has(url)) event.waitUntil(resource(url).catch(() => {}));
+      if (extras.has(url)) event.waitUntil(resource(url, false, event).catch(() => {}));
     }
   });
 
@@ -173,7 +182,7 @@ if (demoTunnel) {
     if (!isAppPage && !boot.has(url.href) && !extras.has(url.href)) return;
     event.respondWith(
       (async () => {
-        const response = await resource(isAppPage ? scope.href : url.href);
+        const response = await resource(isAppPage ? scope.href : url.href, false, event);
         const range = request.headers.get('Range');
         if (range && (url.pathname.startsWith(scope.pathname + 'audio/') || url.href === absolute('./assets/base/derby-reel-0205c62308c05e9b.mp4') || url.href === absolute('./assets/base/derby-reel-dfb57c3c42412bb2.webm'))) return audioRange(response, range);
         return response;
