@@ -151,7 +151,7 @@
     },
     {
       "id": 32,
-      "text": "У тебя уже не гоночная машина. У тебя заявка на эвакуацию.",
+      "text": "У тебя уже не машина, а заявка на эвакуацию!",
       "category": "critical"
     },
     {
@@ -495,17 +495,25 @@
     },
     {
       "name": "line-32",
-      "text": "У тебя уже не гоночная машина. У тебя заявка на эвакуацию.",
-      "sha256": "eb5096988faea92a5b38b06b3aa90da435e404e7096b037d0a16a3cccf458046",
-      "duration": 5.358,
-      "asr_similarity": 1
+      "text": "У тебя уже не машина, а заявка на эвакуацию!",
+      "sha256": "879528544c04c407e78ff705c3172a84d15fda99de24aee50493789cac06296a",
+      "duration": 4.13575,
+      "previous_asr_similarity": 1,
+      "voice": "female02",
+      "gender": "female",
+      "source_reference": "Female02 R9 stadium, revised text owner-approved 2026-12-29",
+      "approved_processing": "Exact owner-approved stereo stadium audio; no additional mastering or truncation"
     },
     {
       "name": "line-33",
       "text": "Здесь ремонт не предусмотрен. Только списание.",
-      "sha256": "eb4e546870ee8f2796e29c9708f4ec1e20e89d178629542c3f0bdde730a8921b",
-      "duration": 4.08,
-      "asr_similarity": 1
+      "sha256": "96bb6b110e5d1cc33c7f3e25f974176ad1e02f0b41b4a8c477c40527224d7510",
+      "duration": 4.4770625,
+      "previous_asr_similarity": 1,
+      "voice": "female02",
+      "gender": "female",
+      "source_reference": "Female02 stadium, owner-approved 2026-12-29",
+      "approved_processing": "Exact owner-approved stereo stadium audio; no additional mastering or truncation"
     },
     {
       "name": "line-34",
@@ -803,7 +811,9 @@
       28,
       29,
       30,
-      31
+      31,
+      32,
+      33
     ],
     "corrected": [
       5,
@@ -816,11 +826,13 @@
       22,
       28,
       30,
-      31
+      31,
+      32,
+      33
     ],
     "approved": "2026-12-29",
-    "peak_max_dbfs": -1.36,
-    "processing": "Retain previously approved speech mastering; line 31 exactly the owner-approved Female02 R5 stadium stereo clip, previous male and female contextual cues remain mixed.",
+    "peak_max_dbfs": -1.3,
+    "processing": "Retain previously approved speech mastering; lines 31–33 exactly owner-approved Female02 stadium stereo, previous male and female contextual cues remain mixed.",
     "excluded": [
       17,
       19
