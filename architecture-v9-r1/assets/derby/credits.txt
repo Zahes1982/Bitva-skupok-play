@@ -1,0 +1,7 @@
+Poly Haven CC0 texture assets, 1K JPEG maps; https://polyhaven.com/license
+https://polyhaven.com/a/metal_plate
+https://polyhaven.com/a/rusty_metal_02
+https://polyhaven.com/a/dirty_concrete
+
+Asphalt 02 - Rob Tuytel - CC0 - https://polyhaven.com/a/asphalt_02 (1K diffuse, normal GL, roughness)
+Kloppenheim 03 (Pure Sky) - Greg Zaal, Jarod Guest - CC0 - https://polyhaven.com/a/kloppenheim_03_puresky (2K HDR -> tone-mapped PNG; original MD5 06abf490739e537e9339d619a2a3c941).

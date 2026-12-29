@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Обсерватория V9 — архитектурная прогулка</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,Segoe UI,Arial,sans-serif;color:#f3f5f8;background:#243036}*{box-sizing:border-box}
+body{margin:0;overflow:hidden}canvas{display:block;width:100vw;height:100vh;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#nav{position:fixed;top:16px;left:16px;right:16px;z-index:10;display:flex;align-items:center;gap:14px;padding:14px 18px;background:#111923eb;border:1px solid #c8a56a6b;border-radius:12px;box-shadow:0 8px 30px #0004; flex-wrap:wrap}
+#name{font-size:16px;font-weight:700;letter-spacing:.07em;color:#f5d198} #tag{font-size:11px;color:#bfcad3;letter-spacing:.1em;text-transform:uppercase}
+button,select,a{border:1px solid #84949c6b;border-radius:8px;padding:9px 12px;color:#e9edf2;background:#223040;text-decoration:none;font:inherit;font-size:13px;min-height:36px;white-space:nowrap}button:hover,a:hover{background:#364951}button{cursor:pointer}
+#meta{position:fixed;bottom:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}#meta>*{padding:12px 15px;background:#111923d9;border-radius:9px;border:1px solid #ffffff28;color:#f5f2e8;max-width:50%}#help{font-size:13px;line-height:1.45}#position{font-variant-numeric:tabular-nums;text-align:right;font-size:12px;line-height:1.55}#load{position:fixed;inset:0;display:grid;place-items:center;background:#101922;z-index:20;color:#f5d198;font-size:16px}
+@media(max-width:700px){#nav{font-size:12px}#district{max-width:150px}#meta{font-size:11px}#anchors{display:none}}
+#load[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="load" role="status">Загрузка полной архитектуры V9…</div>
+<nav id="nav" aria-label="Навигация архитектурной прогулки">
+<div><div id="name">ОБСЕРВАТОРИЯ · V9</div><div id="tag">Архитектура · нейтральная прогулка</div></div>
+<select id="district" aria-label="Выбор здания"></select>
+<button id="entrance" type="button"><span>К выбранному входу</span></button>
+<select id="graphicsModeSelect" aria-label="Детализация"><option value="auto">Авто</option><option value="fast">Скорость</option><option value="detail">Чёткость</option></select>
+<a id="back" href="../index.html">На Базу</a>
+</nav>
+<div id="meta"><div id="help">W A S D — идти · мышь с зажатой кнопкой — оглядеться<br>Стрелки ← → — повернуться · выбери здание и войди в двери.</div><div id="position" aria-live="off">Положение…</div></div>
+<script type="importmap">{"imports":{"@vendor/three.module.min.js":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="./walk-view.mjs"></script>
+</body>
+</html>

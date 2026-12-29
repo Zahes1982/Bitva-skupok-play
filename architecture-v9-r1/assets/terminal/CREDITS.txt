@@ -1,0 +1,27 @@
+Текстуры терминала «Ястрикс» (dist/assets/terminal)
+====================================================
+
+Файлы уменьшены до 512×512 JPEG для веса сборки. Процедурные PBR-карты
+(снег, бетон, гофрометалл, кровля, кора, асфальт, панели, окна, вывески,
+небо, камыш, берёза) генерируются кодом dist/terminal.js и являются
+оригинальными для проекта.
+
+brick_diff.jpg, brick_bump.jpg, brick_rough.jpg
+  Источник: three.js examples/textures/brick_diffuse.jpg, brick_bump.jpg,
+  brick_roughness.jpg (https://github.com/mrdoob/three.js/tree/dev/examples/textures)
+  Лицензия three.js: MIT; текстуры используются как свободные примеры three.js.
+
+wood_diff.jpg, wood_bump.jpg, wood_rough.jpg
+  Источник: three.js examples/textures/hardwood2_diffuse.jpg,
+  hardwood2_bump.jpg, hardwood2_roughness.jpg.
+  Лицензия three.js: MIT; текстуры используются как свободные примеры three.js.
+
+ice_diff.jpg, ice_nor.jpg, ice_rough.jpg
+  Источник: ambientCG «Ice002» (1K-JPG Color / NormalGL / Roughness),
+  https://ambientcg.com/view?id=Ice002, через three.js examples/textures/ambientcg.
+  Лицензия: CC0 1.0 Universal (общественное достояние).
+
+water_nor.jpg
+  Источник: three.js examples/textures/water/Water_1_M_Normal.jpg
+  (https://github.com/mrdoob/three.js/tree/dev/examples/textures/water).
+  Лицензия three.js: MIT; файл используется как свободный пример three.js.
