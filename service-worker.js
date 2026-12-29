@@ -1,4 +1,4 @@
-// pages-faf18f8f534a31cf
+// pages-01376f833235fc14
 const demoTunnel = /(?:^|\.)(?:lhr\.life|lhr\.rocks|trycloudflare\.com)$/i.test(self.location.hostname);
 if (demoTunnel) {
   self.addEventListener('install', (event) => event.waitUntil(self.skipWaiting()));
@@ -175,7 +175,7 @@ if (demoTunnel) {
       (async () => {
         const response = await resource(isAppPage ? scope.href : url.href);
         const range = request.headers.get('Range');
-        if (range && url.pathname.startsWith(scope.pathname + 'audio/')) return audioRange(response, range);
+        if (range && (url.pathname.startsWith(scope.pathname + 'audio/') || url.href === absolute('./assets/base/derby-reel-0205c62308c05e9b.mp4') || url.href === absolute('./assets/base/derby-reel-dfb57c3c42412bb2.webm'))) return audioRange(response, range);
         return response;
       })()
     );
