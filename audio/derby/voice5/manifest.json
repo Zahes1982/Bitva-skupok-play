@@ -160,11 +160,6 @@
       "category": "critical"
     },
     {
-      "id": 34,
-      "text": "Мотор кипит, а самолюбие ещё не остыло!",
-      "category": "critical"
-    },
-    {
       "id": 35,
       "text": "Ещё один хороший удар — и сделка закрыта.",
       "category": "critical"
@@ -516,13 +511,6 @@
       "approved_processing": "Exact owner-approved stereo stadium audio; no additional mastering or truncation"
     },
     {
-      "name": "line-34",
-      "text": "Мотор кипит, а самолюбие ещё не остыло!",
-      "sha256": "dbf4d9873ac0e5cd382267f5c158361f5069f5ba40e2d95876d0f5f2fce8ec3d",
-      "duration": 3.432,
-      "asr_similarity": 0.986
-    },
-    {
       "name": "line-35",
       "text": "Ещё один хороший удар — и сделка закрыта.",
       "sha256": "f318f0be0b8f5bbcc7a8e43622b4555e3878c625b388d48e000beba955a89224",
@@ -835,8 +823,9 @@
     "processing": "Retain previously approved speech mastering; lines 31–33 exactly owner-approved Female02 stadium stereo, previous male and female contextual cues remain mixed.",
     "excluded": [
       17,
-      19
+      19,
+      34
     ],
-    "excluded_reason": "Lines 17 and 19 rejected by owner; removed from selection and release."
+    "excluded_reason": "Lines 17, 19 and 34 rejected by owner; removed from selection and release."
   }
 }
