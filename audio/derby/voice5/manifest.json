@@ -522,9 +522,11 @@
     {
       "name": "line-36",
       "text": "Минус один! Кто следующий решил избавиться от автомобиля?",
-      "sha256": "2745a0a18d6ffe4a1ca576058d4e182af111a331d42bf057bf014adf4ae3951d",
-      "duration": 4.704,
-      "asr_similarity": 1
+      "sha256": "8b69671ffd12ca0f1dd886b9e7d97c5920609e87af4d738fb066d8bee07b7174",
+      "duration": 5.88,
+      "source_reference": "Voice05 stadium, owner-approved 2026-12-30",
+      "approved_processing": "Exact owner-approved male recording; last newly approved male line",
+      "asset_path": "./audio/derby/voice5/line-36-stadium-8b69671ffd12ca0f.mp3"
     },
     {
       "name": "line-37",
@@ -804,7 +806,8 @@
       31,
       32,
       33,
-      35
+      35,
+      36
     ],
     "corrected": [
       5,
@@ -820,11 +823,12 @@
       31,
       32,
       33,
-      35
+      35,
+      36
     ],
     "approved": "2026-12-30",
     "peak_max_dbfs": -0.7,
-    "processing": "Retain prior approved recordings; 31–33 and 35 owner-approved Female02 stadium. Line 35 uses a content-versioned URL; media cache epoch unchanged.",
+    "processing": "Retain prior approved recordings; 31–33 and 35 owner-approved Female02 stadium. Line 35 uses a content-versioned URL; media cache epoch unchanged. Line 36 is owner-approved Voice05 stadium, versioned media URL.",
     "excluded": [
       17,
       19,
