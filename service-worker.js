@@ -21,16 +21,30 @@ if (demoTunnel) {
 
   const scope = new URL(self.registration.scope);
   const cachePrefix = 'battle-base:' + scope.pathname + ':';
-  const { version, assets, optional, mediaVersion } = self.battleBaseRelease;
+  const { version, assets, optional, mediaVersion, assetHashes = {}, legacyCaches = [] } = self.battleBaseRelease;
   const absolute = (path) => new URL(path, scope).href;
   const shell = cachePrefix + version;
   const media = cachePrefix + 'media:' + mediaVersion;
+  // Immutable content keys survive app and media releases. Old keys cannot match changed bytes.
+  const content = cachePrefix + 'content:v1';
+  const legacy = legacyCaches.filter((key) => /^(?:pages-|media:)[0-9a-f]{16}$/.test(key)).map((key) => cachePrefix + key);
+  const hashes = new Map(Object.entries(assetHashes).map(([path, hash]) => [absolute(path), hash]));
+  const digestKey = (url, hash) => {
+    const key = new URL(url);
+    key.searchParams.set('__yastrix_sha256', hash);
+    return key.href;
+  };
+  const verified = async (response, hash) => {
+    const bytes = await response.clone().arrayBuffer();
+    const actual = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), (value) => value.toString(16).padStart(2, '0')).join('');
+    return actual === hash;
+  };
   const boot = new Set(assets.map(absolute));
   const extras = new Set(optional.map(absolute));
   const cacheFor = (url) => (boot.has(url) || url.startsWith(absolute('./js/')) ? shell : media);
 
-  async function download(url) {
-    const response = await fetch(url, { cache: url === scope.href ? 'no-cache' : 'default' });
+  async function download(url, reload = false) {
+    const response = await fetch(url, { cache: reload ? 'reload' : url === scope.href ? 'no-cache' : 'default' });
     const type = response.headers.get('Content-Type') || '';
     if (
       response.status !== 200 ||
@@ -40,13 +54,32 @@ if (demoTunnel) {
       throw Error('Invalid asset: ' + url);
     return response;
   }
+  async function downloadVerified(url) {
+    const hash = hashes.get(url);
+    let response = await download(url);
+    if (!hash || await verified(response, hash)) return response;
+    response = await download(url, true);
+    if (!(await verified(response, hash))) throw Error('Asset hash mismatch: ' + url);
+    return response;
+  }
+  async function recoverLegacy(url, hash) {
+    if (!hash || url === scope.href) return null;
+    for (const name of legacy) {
+      try {
+        if (!await caches.has(name)) continue;
+        const response = await (await caches.open(name)).match(url);
+        if (response && await verified(response, hash)) return response;
+      } catch { /* optional old copy unavailable */ }
+    }
+    return null;
+  }
   self.addEventListener('install', (event) => {
     event.waitUntil(
       (async () => {
         const cache = await caches.open(shell);
         try {
           // Refuse to combine a stale Pages index with another release's chunks.
-          const home = await download(scope.href);
+          const home = await downloadVerified(scope.href);
           const html = await home.clone().text();
           if (!assets.filter((path) => path.startsWith('./js/')).every((path) => html.includes(path)))
             throw Error('Stale index');
@@ -54,9 +87,7 @@ if (demoTunnel) {
           await Promise.all(
             [...boot]
               .filter((url) => url !== scope.href)
-              .map(async (url) => {
-                await cache.put(url, await download(url));
-              })
+              .map((url) => resource(url, true, event))
           );
         } catch (error) {
           await caches.delete(shell);
@@ -71,7 +102,7 @@ if (demoTunnel) {
       (async () => {
         const names = await caches.keys();
         await Promise.all(
-          names.filter((k) => k.startsWith(cachePrefix) && k !== shell && k !== media).map((k) => caches.delete(k))
+          names.filter((k) => k.startsWith(cachePrefix) && ![shell, media, content, ...legacy].includes(k)).map((k) => caches.delete(k))
         );
         await self.clients.claim();
       })()
@@ -82,31 +113,33 @@ if (demoTunnel) {
   const saving = new Map();
 
   async function resource(url, required = false, event) {
+    const hash = url === scope.href ? null : hashes.get(url);
+    const key = hash ? digestKey(url, hash) : url;
     let cache;
     try {
-      cache = await caches.open(cacheFor(url));
-      const hit = await cache.match(url);
+      cache = await caches.open(hash ? content : cacheFor(url));
+      const hit = await cache.match(key);
       if (hit) return hit;
     } catch (error) {
       if (required) throw error;
-      return download(url);
+      return downloadVerified(url);
     }
 
-    let entry = saving.get(url);
+    let entry = saving.get(key);
     if (!entry) {
-      const response = download(url);
-      const stored = response.then((r) => cache.put(url, r.clone()));
+      const response = recoverLegacy(url, hash).then((r) => r || downloadVerified(url));
+      const stored = response.then((r) => cache.put(key, r.clone()));
       entry = { response, stored };
-      saving.set(url, entry);
+      saving.set(key, entry);
       const remove = () => {
-        if (saving.get(url) === entry) saving.delete(url);
+        if (saving.get(key) === entry) saving.delete(key);
       };
       stored.then(remove, remove);
     }
 
     if (required) {
       await entry.stored;
-      const saved = await cache.match(url);
+      const saved = await cache.match(key);
       if (!saved) throw Error('Asset not cached: ' + url);
       return saved;
     }
