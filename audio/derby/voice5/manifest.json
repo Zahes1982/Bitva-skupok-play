@@ -161,7 +161,7 @@
     },
     {
       "id": 35,
-      "text": "Ещё один хороший удар — и сделка закрыта.",
+      "text": "Ещё один хороший удар, и сделка закрыта!",
       "category": "critical"
     },
     {
@@ -512,10 +512,12 @@
     },
     {
       "name": "line-35",
-      "text": "Ещё один хороший удар — и сделка закрыта.",
-      "sha256": "f318f0be0b8f5bbcc7a8e43622b4555e3878c625b388d48e000beba955a89224",
-      "duration": 3.552,
-      "asr_similarity": 1
+      "text": "Ещё один хороший удар, и сделка закрыта!",
+      "sha256": "8a04648c77bba65907097610316a6b8099944db38588267fc21ed3d2f4885292",
+      "duration": 4.2,
+      "source_reference": "Female02 R3, owner-approved 2026-12-30",
+      "approved_processing": "Exact approved stadium recording; accented final word; versioned media URL",
+      "asset_path": "./audio/derby/voice5/line-35-r3-8a04648c77bba659.mp3"
     },
     {
       "name": "line-36",
@@ -801,7 +803,8 @@
       30,
       31,
       32,
-      33
+      33,
+      35
     ],
     "corrected": [
       5,
@@ -816,11 +819,12 @@
       30,
       31,
       32,
-      33
+      33,
+      35
     ],
-    "approved": "2026-12-29",
-    "peak_max_dbfs": -1.3,
-    "processing": "Retain previously approved speech mastering; lines 31–33 exactly owner-approved Female02 stadium stereo, previous male and female contextual cues remain mixed.",
+    "approved": "2026-12-30",
+    "peak_max_dbfs": -0.7,
+    "processing": "Retain prior approved recordings; 31–33 and 35 owner-approved Female02 stadium. Line 35 uses a content-versioned URL; media cache epoch unchanged.",
     "excluded": [
       17,
       19,
